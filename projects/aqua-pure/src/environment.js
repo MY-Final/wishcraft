@@ -144,16 +144,16 @@ function createGrassTexture(envCfg, renderer) {
   ctx.fillRect(0, 0, size, size);
 
   // Wide, soft colour patches break up any obvious tiling.
-  for (let i = 0; i < 170; i += 1) {
+  for (let i = 0; i < 260; i += 1) {
     const x = rng() * size;
     const y = rng() * size;
-    const radius = 50 + rng() * 190;
-    const color = rng() < 0.48 ? dark : light;
-    const alpha = 0.02 + rng() * 0.055;
+    const radius = 42 + rng() * 220;
+    const color = rng() < 0.5 ? dark : light;
+    const alpha = 0.035 + rng() * 0.12;
     drawWrapped(ctx, size, x, y, radius, (c) => {
       const gradient = c.createRadialGradient(0, 0, 0, 0, 0, radius);
       gradient.addColorStop(0, colorCss(color, alpha));
-      gradient.addColorStop(0.65, colorCss(color, alpha * 0.55));
+      gradient.addColorStop(0.55, colorCss(color, alpha * 0.55));
       gradient.addColorStop(1, colorCss(color, 0));
       c.fillStyle = gradient;
       c.beginPath();
@@ -163,16 +163,16 @@ function createGrassTexture(envCfg, renderer) {
   }
 
   // Fine directional blade strokes — this is what reads as "grass" up close.
-  for (let i = 0; i < 2600; i += 1) {
+  for (let i = 0; i < 6200; i += 1) {
     const x = rng() * size;
     const y = rng() * size;
-    const length = 5 + Math.pow(rng(), 1.65) * 21;
-    const lean = (rng() - 0.5) * length * 1.15;
+    const length = 6 + Math.pow(rng(), 1.58) * 26;
+    const lean = (rng() - 0.5) * length * 1.3;
     const colorRoll = rng();
-    const color = colorRoll < 0.52 ? dark : colorRoll < 0.82 ? light : ground;
-    const alpha = 0.11 + rng() * 0.34;
-    const lineWidth = 0.55 + rng() * 1.25;
-    drawWrapped(ctx, size, x, y, 40, (c) => {
+    const color = colorRoll < 0.55 ? dark : colorRoll < 0.86 ? light : ground;
+    const alpha = 0.2 + rng() * 0.5;
+    const lineWidth = 0.6 + rng() * 1.55;
+    drawWrapped(ctx, size, x, y, 46, (c) => {
       c.strokeStyle = colorCss(color, alpha);
       c.lineWidth = lineWidth;
       c.lineCap = 'round';
@@ -183,20 +183,61 @@ function createGrassTexture(envCfg, renderer) {
     });
   }
 
-  // A sparse second pass of sunlit tips.
-  for (let i = 0; i < 620; i += 1) {
+  // A lighter pass of sunlit tips gives the turf a dry, sun-warmed grain.
+  for (let i = 0; i < 1500; i += 1) {
     const x = rng() * size;
     const y = rng() * size;
-    const length = 4 + rng() * 13;
+    const length = 4 + rng() * 16;
     const lean = (rng() - 0.5) * length;
-    drawWrapped(ctx, size, x, y, 28, (c) => {
-      c.strokeStyle = colorCss(light, 0.16 + rng() * 0.24);
-      c.lineWidth = 0.5 + rng() * 0.8;
+    drawWrapped(ctx, size, x, y, 30, (c) => {
+      c.strokeStyle = colorCss(light, 0.22 + rng() * 0.36);
+      c.lineWidth = 0.5 + rng() * 1.1;
       c.lineCap = 'round';
       c.beginPath();
       c.moveTo(0, 0);
       c.quadraticCurveTo(lean * 0.3, -length * 0.55, lean, -length);
       c.stroke();
+    });
+  }
+
+  // Low thatch / root shadow: short, almost horizontal strokes stop the map
+  // from reading as a flat green sheet beneath the 3D blades.
+  for (let i = 0; i < 1100; i += 1) {
+    const x = rng() * size;
+    const y = rng() * size;
+    const length = 4 + rng() * 14;
+    drawWrapped(ctx, size, x, y, 24, (c) => {
+      c.strokeStyle = colorCss(dark, 0.08 + rng() * 0.22);
+      c.lineWidth = 0.8 + rng() * 2.2;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(length * 0.35, 1.5, length, (rng() - 0.5) * 4);
+      c.stroke();
+    });
+  }
+
+  // Tiny clover/weed flecks add another scale of detail without assets.
+  for (let i = 0; i < 520; i += 1) {
+    const x = rng() * size;
+    const y = rng() * size;
+    const radius = 1.2 + rng() * 2.6;
+    drawWrapped(ctx, size, x, y, 10, (c) => {
+      c.fillStyle = colorCss(light, 0.16 + rng() * 0.3);
+      c.beginPath();
+      for (let leaf = 0; leaf < 3; leaf += 1) {
+        const angle = (leaf / 3) * TAU + rng() * 0.2;
+        c.ellipse(
+          Math.cos(angle) * radius,
+          Math.sin(angle) * radius * 0.7,
+          radius * 0.85,
+          radius * 0.52,
+          angle,
+          0,
+          TAU,
+        );
+      }
+      c.fill();
     });
   }
 
@@ -451,6 +492,192 @@ function createBladeGeometry(rng) {
   return geometry;
 }
 
+/**
+ * A small bouquet of real, tapered blades sharing one instanced draw call.
+ * Unlike a flat alpha card this keeps parallax and self-shadowing when the
+ * camera drops close to the turf, which is where the previous meadow failed.
+ */
+function createGrassClumpGeometry(rng, bladeCount, palette) {
+  const positions = [];
+  const colors = [];
+  const uvs = [];
+  const indices = [];
+  const segments = 4;
+  const color = new THREE.Color();
+
+  for (let blade = 0; blade < bladeCount; blade += 1) {
+    const bladeAngle = rng() * TAU;
+    const offsetRadius = blade === 0 ? 0 : 2 + Math.pow(rng(), 0.7) * 10;
+    const baseX = Math.cos(bladeAngle) * offsetRadius;
+    const baseZ = Math.sin(bladeAngle) * offsetRadius;
+    const height = 9 + Math.pow(rng(), 0.7) * 31;
+    const halfWidth = 0.45 + rng() * 0.55;
+    const lean = 2 + rng() * 8;
+    const leanAngle = bladeAngle + (rng() - 0.5) * 1.1;
+    const twist = (rng() - 0.5) * 0.85;
+    const tipColor = palette.light.clone().lerp(palette.dry, rng() * 0.55);
+    const baseColor = palette.dark.clone().lerp(palette.base, 0.18 + rng() * 0.35);
+
+    const vertexStart = positions.length / 3;
+    for (let i = 0; i <= segments; i += 1) {
+      const t = i / segments;
+      const taper = Math.pow(1 - t, 0.62);
+      const width = halfWidth * taper;
+      const bend = lean * t * t;
+      const centerX = baseX + Math.cos(leanAngle) * bend;
+      const centerZ = baseZ + Math.sin(leanAngle) * bend;
+      const ribbonAngle = bladeAngle + twist * t;
+      const widthX = Math.cos(ribbonAngle) * width;
+      const widthZ = Math.sin(ribbonAngle) * width;
+      const y = t * height;
+
+      positions.push(centerX - widthX, y, centerZ - widthZ);
+      positions.push(centerX + widthX, y, centerZ + widthZ);
+      uvs.push(0, t, 1, t);
+
+      color.copy(baseColor).lerp(tipColor, Math.pow(t, 0.65));
+      colors.push(color.r, color.g, color.b, color.r, color.g, color.b);
+    }
+
+    for (let i = 0; i < segments; i += 1) {
+      const a = vertexStart + i * 2;
+      const b = a + 1;
+      const c = a + 2;
+      const d = a + 3;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  // Bias normals upward: blades are lit by the sky as much as by the sun, and
+  // pure side normals make a dense field read as black needles at this angle.
+  const normalAttribute = geometry.attributes.normal;
+  const up = new THREE.Vector3(0, 1, 0);
+  const normal = new THREE.Vector3();
+  for (let i = 0; i < normalAttribute.count; i += 1) {
+    normal.fromBufferAttribute(normalAttribute, i);
+    normal.lerp(up, 0.4).normalize();
+    normalAttribute.setXYZ(i, normal.x, normal.y, normal.z);
+  }
+  normalAttribute.needsUpdate = true;
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/**
+ * A pre-lit tuft painted as a single alpha card. Used for the meadow beyond
+ * the immediate presentation ring, where full 3D clumps cost more triangles
+ * than they return in parallax.
+ */
+function createGrassCardTexture(rng, palette) {
+  const size = 512;
+  const canvas = createCanvas(size, size);
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+  const center = size * 0.5;
+
+  // Soft root shadow anchors the tuft to the ground.
+  const shadow = ctx.createRadialGradient(center, size - 10, 0, center, size - 10, size * 0.28);
+  shadow.addColorStop(0, 'rgba(12,25,10,0.38)');
+  shadow.addColorStop(0.5, 'rgba(12,25,10,0.12)');
+  shadow.addColorStop(1, 'rgba(12,25,10,0)');
+  ctx.fillStyle = shadow;
+  ctx.fillRect(0, size - 80, size, 80);
+
+  for (let i = 0; i < 19; i += 1) {
+    const baseX = center + (rng() - 0.5) * 160;
+    const baseY = size - 8 - rng() * 16;
+    const height = 120 + Math.pow(rng(), 0.72) * 330;
+    const tipX = baseX + (rng() - 0.5) * 230;
+    const tipY = baseY - height;
+    const controlX = baseX + (rng() - 0.5) * 120;
+    const controlY = baseY - height * (0.35 + rng() * 0.32);
+    const halfWidth = 1.8 + rng() * 3.8;
+    const baseColor = palette.dark.clone().lerp(palette.base, rng() * 0.25);
+    const tipColor = palette.light.clone().lerp(palette.dry, rng() * 0.45);
+    const gradient = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
+    gradient.addColorStop(0, colorCss(baseColor, 0.94));
+    gradient.addColorStop(0.62, colorCss(baseColor.clone().lerp(tipColor, 0.62), 0.96));
+    gradient.addColorStop(1, colorCss(tipColor, 0.92));
+
+    const pointAt = (t) => {
+      const inv = 1 - t;
+      return [
+        inv * inv * baseX + 2 * inv * t * controlX + t * t * tipX,
+        inv * inv * baseY + 2 * inv * t * controlY + t * t * tipY,
+      ];
+    };
+    const left = [];
+    const right = [];
+    for (let step = 0; step <= 7; step += 1) {
+      const t = step / 7;
+      const [x, y] = pointAt(t);
+      const width = halfWidth * Math.pow(1 - t, 0.55);
+      left.push([x - width, y]);
+      right.push([x + width, y]);
+    }
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(left[0][0], left[0][1]);
+    for (let step = 1; step < left.length; step += 1) ctx.lineTo(left[step][0], left[step][1]);
+    for (let step = right.length - 1; step >= 0; step -= 1) ctx.lineTo(right[step][0], right[step][1]);
+    ctx.closePath();
+    ctx.fill();
+
+    // A single sun-catching edge.
+    ctx.strokeStyle = colorCss(tipColor, 0.28);
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let step = 0; step <= 7; step += 1) {
+      const [x, y] = pointAt(step / 7);
+      if (step === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // A few seed stalks push above the mass and break the silhouette.
+  for (let i = 0; i < 4; i += 1) {
+    const x = center + (rng() - 0.5) * 140;
+    const height = 280 + rng() * 150;
+    const topX = x + (rng() - 0.5) * 70;
+    const topY = size - 20 - height;
+    ctx.strokeStyle = colorCss(palette.dry, 0.62);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, size - 12);
+    ctx.quadraticCurveTo(x + (topX - x) * 0.25, size - 12 - height * 0.6, topX, topY);
+    ctx.stroke();
+    ctx.fillStyle = colorCss(palette.dry, 0.75);
+    ctx.beginPath();
+    ctx.ellipse(topX, topY, 2.6, 5.2, 0, 0, TAU);
+    ctx.fill();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** Crossed quads with upward-biased normals for soft, even turf lighting. */
+function createGrassCardGeometry() {
+  const geometry = createCrossedBillboardGeometry();
+  const normals = geometry.attributes.normal;
+  for (let i = 0; i < normals.count; i += 1) normals.setXYZ(i, 0, 1, 0);
+  normals.needsUpdate = true;
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
 /** Two crossed vertical quads — cheap camera-facing-ish wildflower billboards. */
 function createCrossedBillboardGeometry() {
   const positions = [];
@@ -484,7 +711,7 @@ function createCrossedBillboardGeometry() {
 }
 
 /** Adds a tiny time-driven sway to a grass material without touching instances. */
-function applyGrassSway(material, timeUniform) {
+function applyGrassSway(material, timeUniform, heightNormaliser = 46, amplitude = 1.7, secondary = 0.65) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uGrassTime = timeUniform;
     shader.vertexShader = shader.vertexShader
@@ -498,13 +725,15 @@ uniform float uGrassTime;`
         `#include <begin_vertex>
 #ifdef USE_INSTANCING
   vec3 instanceOrigin = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
-  float swayPhase = instanceOrigin.x * 0.042 + instanceOrigin.z * 0.058;
-  float tipWeight = clamp(position.y, 0.0, 1.0);
+  float swayPhase = instanceOrigin.x * 0.055 + instanceOrigin.z * 0.071;
+  // Clump blades are millimetres; cards are normalised. Both paths share this
+  // shader, with the height normaliser passed at material creation.
+  float tipWeight = clamp(position.y / ${heightNormaliser.toFixed(2)}, 0.0, 1.0);
   tipWeight *= tipWeight;
-  float sway = sin(uGrassTime * 1.35 + swayPhase) * 0.055
-             + sin(uGrassTime * 2.27 + swayPhase * 1.73) * 0.022;
+  float sway = sin(uGrassTime * 1.28 + swayPhase) * ${amplitude.toFixed(3)}
+             + sin(uGrassTime * 2.13 + swayPhase * 1.73) * ${secondary.toFixed(3)};
   transformed.x += sway * tipWeight;
-  transformed.z += sway * 0.62 * tipWeight;
+  transformed.z += sway * 0.58 * tipWeight;
 #endif`
       );
   };
@@ -721,11 +950,14 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
 
     const macro = valueNoise2D(x * 0.00055 + 3.1, z * 0.00055 - 2.4);
     const micro = valueNoise2D(x * 0.0042 - 8.3, z * 0.0042 + 5.6);
-    const shade = macro * 0.62 + micro * 0.38;
-    // Keep the vertex tint close to white: the painted map owns the colour and
-    // this only supplies large-scale brightness / yellow-green variation.
-    const brightness = 0.88 + shade * 0.26;
-    tint.setRGB(brightness, brightness * 1.01, brightness * 0.91);
+    const shade = macro * 0.64 + micro * 0.36;
+    // A soft contact darkening under the bottle and puddle anchors both into
+    // the turf; the map supplies the high-frequency colour.
+    const contact = 1 - 0.24 * (1 - smoothstep(55, 250, distance));
+    const pourDistance = Math.hypot(x - envCfg.pourClearing.x, z - envCfg.pourClearing.z);
+    const worn = 1 - 0.16 * (1 - smoothstep(envCfg.pourClearing.inner, envCfg.pourClearing.outer, pourDistance));
+    const brightness = (0.77 + shade * 0.34) * contact * worn;
+    tint.setRGB(brightness * 1.03, brightness * 1.02, brightness * 0.94);
     colors[i * 3] = tint.r;
     colors[i * 3 + 1] = tint.g;
     colors[i * 3 + 2] = tint.b;
@@ -733,13 +965,26 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
   groundGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   groundGeometry.computeVertexNormals();
 
+  // Reuse the painted map as a cheap height field. The paint already encodes
+  // blade density and thatch, so the light catches individual tufts instead of
+  // skimming over a perfectly flat green plane.
+  const grassBump = new THREE.CanvasTexture(grassTexture.image);
+  grassBump.colorSpace = THREE.NoColorSpace;
+  grassBump.wrapS = THREE.RepeatWrapping;
+  grassBump.wrapT = THREE.RepeatWrapping;
+  grassBump.repeat.copy(grassTexture.repeat);
+  grassBump.anisotropy = grassTexture.anisotropy;
+
   const groundMaterial = new THREE.MeshStandardMaterial({
     name: 'AQUA_PURE_MEADOW',
     map: grassTexture,
+    bumpMap: grassBump,
+    bumpScale: 0.55,
     color: 0xffffff,
     vertexColors: true,
-    roughness: 0.94,
+    roughness: 0.97,
     metalness: 0,
+    envMapIntensity: 0.45,
     dithering: true,
   });
 
@@ -753,21 +998,33 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
   /* ------------------------------------------------------------------ */
 
   const grassTime = { value: 0 };
-  const bladeCount = Math.max(0, Math.round(envCfg.grassBlades));
   const bladeRadius = envCfg.grassBladeRadius;
   const bladeRng = mulberry32(0x51ee7);
-  const bladeVariants = 3;
+  const palette = {
+    dark: new THREE.Color(envCfg.grassDark),
+    light: new THREE.Color(envCfg.grassLight),
+    base: new THREE.Color(envCfg.groundColor),
+    dry: new THREE.Color('#b7b27a'),
+  };
+  const dummy = new THREE.Object3D();
+  const clumpColor = new THREE.Color();
+
+  /* ── A. near-field 3D clumps: parallax, shadows, physical blades ─────── */
+  const clumpCount = Math.max(0, Math.round(envCfg.grassClumps));
+  const clumpVariants = 3;
   const variantGeometries = [];
-  for (let v = 0; v < bladeVariants; v += 1) {
-    variantGeometries.push(createBladeGeometry(bladeRng));
+  for (let v = 0; v < clumpVariants; v += 1) {
+    variantGeometries.push(createGrassClumpGeometry(bladeRng, 6 + v * 2, palette));
   }
 
-  const bladeMaterials = variantGeometries.map(() => {
+  const clumpMaterials = variantGeometries.map(() => {
     const material = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.82,
+      roughness: 0.8,
       metalness: 0,
+      vertexColors: true,
       side: THREE.DoubleSide,
+      envMapIntensity: 0.35,
       dithering: true,
     });
     material.shadowSide = THREE.DoubleSide;
@@ -775,21 +1032,16 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
     return material;
   });
 
-  const bladeDark = new THREE.Color(envCfg.grassDark);
-  const bladeLight = new THREE.Color(envCfg.grassLight);
-  const bladeBase = new THREE.Color(envCfg.groundColor);
-  const dummy = new THREE.Object3D();
-  const bladeColor = new THREE.Color();
+  const clumpsPerVariant = Math.ceil(clumpCount / clumpVariants);
+  let clumpsRemaining = clumpCount;
+  const clumpRadius = bladeRadius;
 
-  const bladesPerVariant = Math.ceil(bladeCount / bladeVariants);
-  let bladesRemaining = bladeCount;
-
-  for (let v = 0; v < bladeVariants; v += 1) {
-    const count = Math.min(bladesPerVariant, bladesRemaining);
-    bladesRemaining -= count;
+  for (let v = 0; v < clumpVariants; v += 1) {
+    const count = Math.min(clumpsPerVariant, clumpsRemaining);
+    clumpsRemaining -= count;
     if (count <= 0) continue;
 
-    const mesh = new THREE.InstancedMesh(variantGeometries[v], bladeMaterials[v], count);
+    const mesh = new THREE.InstancedMesh(variantGeometries[v], clumpMaterials[v], count);
     mesh.name = `AQUA_PURE_GRASS_${v}`;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -797,25 +1049,35 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
 
     for (let i = 0; i < count; i += 1) {
       const angle = bladeRng() * TAU;
-      // Manicured meadow: keep a clean presentation ring around the bottle,
-      // then fill the near field with short blades out to ~520 mm.
-      const radius = 75 + Math.sqrt(bladeRng()) * Math.max(1, bladeRadius - 75);
+      const radius = 44 + Math.pow(bladeRng(), 0.62) * Math.max(1, clumpRadius - 44);
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
-      const height = 14 + bladeRng() * 24;
-      const widthScale = height * (0.3 + bladeRng() * 0.18);
+      const patch = valueNoise2D(x * 0.0032 + 7.3, z * 0.0032 - 4.1);
+      const presentation = 0.55 + smoothstep(80, 315, radius) * 0.45;
+      const pourX = (x - envCfg.pourClearing.x) / 1.08;
+      const pourZ = (z - envCfg.pourClearing.z) / 0.76;
+      const edgeNoise = valueNoise2D(x * 0.013 + 2.1, z * 0.013 - 5.4);
+      const clearing = 0.035 + 0.965 * smoothstep(
+        envCfg.pourClearing.inner,
+        envCfg.pourClearing.outer * (0.84 + edgeNoise * 0.3),
+        Math.hypot(pourX, pourZ),
+      );
+      const heightScale =
+        (0.72 + bladeRng() * 0.58) * (0.82 + patch * 0.3) * presentation * clearing;
+      const widthScale = 0.82 + bladeRng() * 0.36;
 
-      dummy.position.set(x, 0, z);
-      dummy.rotation.set((bladeRng() - 0.5) * 0.16, bladeRng() * TAU, (bladeRng() - 0.5) * 0.16);
-      dummy.scale.set(widthScale, height, widthScale);
+      dummy.position.set(x, -0.15, z);
+      dummy.rotation.set(0, bladeRng() * TAU, (bladeRng() - 0.5) * 0.035);
+      dummy.scale.set(widthScale, heightScale, widthScale);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
 
-      // Varied greens: a few yellow-green sun blades, some deeper shade.
-      bladeColor.copy(bladeDark).lerp(bladeLight, Math.pow(bladeRng(), 0.7));
-      bladeColor.lerp(bladeBase, bladeRng() * 0.28);
-      bladeColor.offsetHSL((bladeRng() - 0.5) * 0.035, (bladeRng() - 0.5) * 0.1, (bladeRng() - 0.5) * 0.08);
-      mesh.setColorAt(i, bladeColor);
+      clumpColor.setRGB(
+        0.86 + bladeRng() * 0.2,
+        0.9 + bladeRng() * 0.16,
+        0.76 + bladeRng() * 0.2,
+      );
+      mesh.setColorAt(i, clumpColor);
     }
 
     mesh.instanceMatrix.needsUpdate = true;
@@ -823,6 +1085,45 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
     root.add(mesh);
   }
 
+  /* ------------------------------------------------------------------ */
+  // Sparse 3D fringe beyond the dense belt breaks the turf-to-texture seam at
+  // the horizon without paying for another full carpet.
+  const fringeGeometry = createGrassClumpGeometry(bladeRng, 4, palette);
+  const fringeMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.88,
+    metalness: 0,
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    envMapIntensity: 0.28,
+    dithering: true,
+  });
+  fringeMaterial.shadowSide = THREE.DoubleSide;
+  applyGrassSway(fringeMaterial, grassTime);
+  const fringeCount = Math.max(0, Math.round(envCfg.grassFringeClumps));
+  const fringeMesh = new THREE.InstancedMesh(fringeGeometry, fringeMaterial, fringeCount);
+  fringeMesh.name = 'AQUA_PURE_GRASS_FRINGE';
+  fringeMesh.castShadow = false;
+  fringeMesh.receiveShadow = false;
+  fringeMesh.frustumCulled = false;
+  for (let i = 0; i < fringeCount; i += 1) {
+    const angle = bladeRng() * TAU;
+    const radius = 940 + Math.pow(bladeRng(), 0.66) * 1150;
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const patch = valueNoise2D(x * 0.0032 + 7.3, z * 0.0032 - 4.1);
+    const scale = (0.32 + bladeRng() * 0.46) * (0.9 + patch * 0.25);
+    dummy.position.set(x, -0.18, z);
+    dummy.rotation.set(0, bladeRng() * TAU, 0);
+    dummy.scale.set(scale * (0.9 + bladeRng() * 0.25), scale, scale * (0.9 + bladeRng() * 0.25));
+    dummy.updateMatrix();
+    fringeMesh.setMatrixAt(i, dummy.matrix);
+    clumpColor.setRGB(0.86 + bladeRng() * 0.2, 0.9 + bladeRng() * 0.16, 0.78 + bladeRng() * 0.18);
+    fringeMesh.setColorAt(i, clumpColor);
+  }
+  fringeMesh.instanceMatrix.needsUpdate = true;
+  if (fringeMesh.instanceColor) fringeMesh.instanceColor.needsUpdate = true;
+  root.add(fringeMesh);
   /* ------------------------------------------------------------------ */
   /* Wildflower billboards                                               */
   /* ------------------------------------------------------------------ */
@@ -832,8 +1133,8 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
   const flowerRng = mulberry32(0xf10a3);
 
   const flowerPalettes = [
-    { color: '#ffffff', count: 30 },
-    { color: '#ffe8a3', count: 20 },
+    { color: '#ffffff', count: 44 },
+    { color: '#ffe8a3', count: 30 },
   ];
 
   for (let paletteIndex = 0; paletteIndex < flowerPalettes.length; paletteIndex += 1) {
@@ -854,15 +1155,19 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
 
     for (let i = 0; i < palette.count; i += 1) {
       const angle = flowerRng() * TAU;
-      const radius = 55 + Math.sqrt(flowerRng()) * 640;
+      const radius = 62 + Math.sqrt(flowerRng()) * 680;
       const x = Math.cos(angle) * radius;
       const z = Math.sin(angle) * radius;
-      const height = 20 + flowerRng() * 18;
+      const height = 22 + flowerRng() * 22;
       const width = height * (0.46 + flowerRng() * 0.16);
+      const inPourClearing =
+        Math.hypot(x - envCfg.pourClearing.x, z - envCfg.pourClearing.z) <
+        envCfg.pourClearing.outer + 24;
 
-      dummy.position.set(x, 0, z);
+      dummy.position.set(x, inPourClearing ? -100 : 0, z);
       dummy.rotation.set(0, flowerRng() * TAU, 0);
-      dummy.scale.set(width, height, width);
+      dummy.scale.setScalar(inPourClearing ? 0.001 : 1);
+      if (!inPourClearing) dummy.scale.set(width, height, width);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
     }
@@ -1166,3 +1471,10 @@ export function createEnvironment({ scene, renderer, config = CONFIG } = {}) {
     dispose,
   };
 }
+
+
+
+
+
+
+

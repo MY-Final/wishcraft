@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-03T03:54:31.764Z",
-  "browser": "headless Chrome / SwiftShader WebGL",
+  "generatedAt": "2026-11-10T04:05:42.603Z",
+  "browser": "headless Chrome / hardware WebGL (ANGLE D3D11)",
   "viewport": {
     "desktop": "1440×900",
     "mobile": "390×844"
@@ -24,7 +24,7 @@
     {
       "name": "initial: draws geometry",
       "pass": true,
-      "detail": "571410 tris, 77 calls"
+      "detail": "1644706 tris, 81 calls"
     },
     {
       "name": "initial: no console/page errors",
@@ -79,7 +79,7 @@
     {
       "name": "pour: water decreases",
       "pass": true,
-      "detail": "59.4%"
+      "detail": "58.3%"
     },
     {
       "name": "pour: stream visible",
@@ -153,14 +153,14 @@
         "capOnBottle": true
       },
       "info": {
-        "frame": 63,
-        "calls": 77,
-        "triangles": 571410,
-        "points": 260,
+        "frame": 83,
+        "calls": 81,
+        "triangles": 1644706,
+        "points": 810,
         "lines": 97,
         "memory": {
-          "geometries": 23,
-          "textures": 16
+          "geometries": 26,
+          "textures": 19
         }
       },
       "consoleErrors": [],
@@ -200,10 +200,10 @@
       "state": {
         "phase": "pouring",
         "tiltDeg": 68,
-        "fill": 0.5942780000042914,
-        "volumeMl": 297.13900000214574,
-        "pouredMl": 202.8609999978543,
-        "waterLevelY": 83.527413636446,
+        "fill": 0.5825419999997319,
+        "volumeMl": 291.2709999998659,
+        "pouredMl": 208.72900000013416,
+        "waterLevelY": 70.74678799510002,
         "streaming": true,
         "capOnBottle": false
       },

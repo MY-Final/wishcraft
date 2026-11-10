@@ -116,8 +116,8 @@ export const CONFIG = {
     returnSpeedDegPerSecond: 52,
     meniscusRise: 0.5, // centre of the free surface sits 0.5 mm high
     surfaceSegments: 96,
-    streamRadius: 4.4,
-    splashCount: 260,
+    streamRadius: 5.8,
+    splashCount: 480,
   },
 
   environment: {
@@ -126,25 +126,31 @@ export const CONFIG = {
     skyZenithGlow: '#6fb6f5',
     sunColor: '#fff4d8',
     sunDirection: [0.44, 0.78, 0.34],
-    groundColor: '#5f8b43',
-    grassDark: '#3f6329',
-    grassLight: '#86ad58',
-    fogColor: '#dcecf6',
-    fogNear: 2600,
-    fogFar: 19000,
+    groundColor: '#4f7a39',
+    grassDark: '#29481e',
+    grassLight: '#82a94f',
+    fogColor: '#d7e9f2',
+    fogNear: 2200,
+    fogFar: 18500,
     grassSize: 26000,
-    grassRepeat: 72,
-    grassBlades: 2200,
-    grassBladeRadius: 520,
+    grassRepeat: 96,
+    grassBladeRadius: 1000,
+    // One continuous near-field turf belt; the painted meadow takes over
+    // beyond it, under fog, instead of a visible ring of scattered spikes.
+    grassClumps: 5200,
+    grassFringeClumps: 2200,
+    // Worn, low-cut patch where the pour lands; keeps the puddle readable
+    // through the blades instead of hiding it under a full-height lawn.
+    pourClearing: { x: 208, z: 24, inner: 72, outer: 172 },
     clouds: 15,
     cloudMinRadius: 7000,
     cloudMaxRadius: 16000,
     cloudMinY: 1400,
     cloudMaxY: 4200,
-    contactShadowSize: 190,
-    sunIntensity: 2.6,
-    hemiIntensity: 0.9,
-    rimIntensity: 0.7,
+    contactShadowSize: 250,
+    sunIntensity: 2.45,
+    hemiIntensity: 0.74,
+    rimIntensity: 0.68,
     environmentIntensity: 1.2,
   },
 
@@ -175,3 +181,9 @@ export const CONFIG = {
     resetFade: 0.9,
   },
 };
+
+
+
+
+
+

@@ -2,7 +2,7 @@
 /**
  * AQUA PURE — browser acceptance suite.
  *
- * Runs the real page in headless Chrome (SwiftShader WebGL) through
+ * Runs the real page in headless Chrome with hardware WebGL through
  * playwright-core, drives the shipped UI with real DOM clicks and captures
  * evidence screenshots. No page internals are stubbed; the only automation
  * handle is the documented `window.__AQUA__` API.
@@ -32,7 +32,7 @@ const PROJECT_ROOT = path.resolve(import.meta.dirname, '..');
 const OUT_DIR = path.join(PROJECT_ROOT, 'docs', 'screens');
 const RESULT_PATH = path.join(PROJECT_ROOT, 'docs', 'QA_FINAL.json');
 const CHROME_PATH = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const BROWSER_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'];
+const BROWSER_ARGS = ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--disable-dev-shm-usage'];
 const READY_TIMEOUT = 300000;
 const ONLY = new Set(
   process.argv
@@ -181,10 +181,11 @@ try {
   if (wants('pour')) {
     console.log('\n[pour] tilted bottle + stream');
     const { context, page, errors } = await openPage(browser, { url: '/?shot=1', viewport: { width: 1440, height: 900 } });
-    await page.evaluate(() =>
-      window.__AQUA__.setPose({ fill: 0.62, tiltDeg: 68, capOpen: true, pour: true }),
-    );
-    await page.waitForTimeout(700);
+    await page.evaluate(() => {
+      window.__AQUA__.setPose({ fill: 0.62, tiltDeg: 68, capOpen: true, pour: true });
+      window.__AQUA__.setCameraPreset('pour');
+    });
+    await page.waitForTimeout(900);
     await screenshot(page, 'pour');
     const state = await page.evaluate(() => window.__AQUA__.getState());
     check('pour: tilted ~68°', Math.abs(state.tiltDeg - 68) < 2, `${state.tiltDeg.toFixed(1)}°`);
@@ -250,7 +251,7 @@ try {
 const failed = checks.filter((entry) => !entry.pass);
 const report = {
   generatedAt: new Date().toISOString(),
-  browser: 'headless Chrome / SwiftShader WebGL',
+  browser: 'headless Chrome / hardware WebGL (ANGLE D3D11)',
   viewport: { desktop: '1440×900', mobile: '390×844' },
   checks,
   passed: checks.length - failed.length,
@@ -262,3 +263,5 @@ fs.writeFileSync(RESULT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(`\n[aqua-pure] QA: ${report.passed}/${checks.length} passed, ${report.failed} failed`);
 console.log(`[aqua-pure] report: ${path.relative(PROJECT_ROOT, RESULT_PATH)}`);
 process.exit(failed.length ? 1 : 0);
+
+

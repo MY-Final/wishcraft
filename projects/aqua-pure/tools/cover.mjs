@@ -66,7 +66,7 @@ if (options.help || options.invalid) {
 const server = await startStaticServer({ port: 0 });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || CHROME_PATH,
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'],
   headless: true,
 });
 
@@ -93,3 +93,4 @@ try {
   await browser.close();
   await server.close();
 }
+

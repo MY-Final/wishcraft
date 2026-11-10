@@ -319,8 +319,12 @@ function updateBottlePose(dt) {
   const t = THREE.MathUtils.clamp(tilt / maxTilt, 0, 1);
   const eased = t * t * (3 - 2 * t);
   bottle.root.rotation.z = -tilt;
-  bottle.root.position.y = 48 * eased;
-  bottle.root.position.x = -120 * eased;
+  // A faint hand tremor keeps the pour from feeling like a rigid turntable.
+  bottle.root.rotation.x = Math.sin(timer.getElapsed() * 2.35) * 0.007 * eased;
+  // Lift only far enough to clear the tipped base; the bottle stays low over
+  // the meadow instead of floating dramatically above it.
+  bottle.root.position.y = 36 * eased;
+  bottle.root.position.x = -42 * eased;
 }
 
 // ── reset ────────────────────────────────────────────────────────────────
@@ -453,7 +457,7 @@ window.__AQUA__ = {
       capmacro: { position: [34, 200, 96], target: [0, 189, 0] },
       label: { position: [238, 118, 292], target: [0, 96, 0] },
       top: { position: [95, 380, 165], target: [0, 80, 0] },
-      pour: { position: [500, 190, 470], target: [80, 70, 0] },
+      pour: { position: [335, 150, 385], target: [95, 45, 0] },
       low: { position: [190, 28, 300], target: [0, 82, 0] },
     };
     const chosen = presets[preset] ?? presets.hero;
@@ -477,8 +481,8 @@ window.__AQUA__ = {
     tilt = targetTilt;
     bottle.root.rotation.z = -tilt;
     const eased = THREE.MathUtils.clamp(tilt / maxTilt, 0, 1);
-    bottle.root.position.y = 48 * eased;
-    bottle.root.position.x = -120 * eased;
+    bottle.root.position.y = 36 * eased;
+    bottle.root.position.x = -42 * eased;
     bottle.root.updateWorldMatrix(true, false);
     water.update(0.016, { tiltAngle: tilt, pouring });
     const empty = capOpen && fill <= 0.001 && !pour;

@@ -32,8 +32,9 @@ function makeCircleTexture(size = 64) {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  gradient.addColorStop(0, 'rgba(255,255,255,1)');
-  gradient.addColorStop(0.45, 'rgba(230,248,255,0.9)');
+  gradient.addColorStop(0, 'rgba(255,255,255,0.94)');
+  gradient.addColorStop(0.32, 'rgba(245,253,255,0.8)');
+  gradient.addColorStop(0.68, 'rgba(225,247,255,0.32)');
   gradient.addColorStop(1, 'rgba(200,240,255,0)');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
@@ -42,8 +43,201 @@ function makeCircleTexture(size = 64) {
   return texture;
 }
 
-/** A tube whose radius tapers from mouth to impact. */
-function makeTaperedTube(curve, radius, tubularSegments = 44, radialSegments = 8, endScale = 0.55) {
+/** Irregular alpha silhouette for the puddle, so it never reads as a disc. */
+function makePuddleAlphaTexture(size = 512) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const center = size / 2;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, size, size);
+
+  let seed = 0x6d2b79f5;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  for (let i = 0; i < 14; i += 1) {
+    const angle = random() * Math.PI * 2;
+    const distance = size * (0.03 + random() * 0.16);
+    const radius = size * (0.2 + random() * 0.18);
+    const x = center + Math.cos(angle) * distance;
+    const y = center + Math.sin(angle) * distance;
+    const gradient = ctx.createRadialGradient(x, y, radius * 0.1, x, y, radius);
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.62, 'rgba(255,255,255,0.92)');
+    gradient.addColorStop(0.86, 'rgba(255,255,255,0.5)');
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // A few darker cut-outs make the wet edge lobe in and out.
+  ctx.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 7; i += 1) {
+    const angle = random() * Math.PI * 2;
+    const distance = size * (0.2 + random() * 0.22);
+    const radius = size * (0.05 + random() * 0.09);
+    ctx.beginPath();
+    ctx.arc(center + Math.cos(angle) * distance, center + Math.sin(angle) * distance, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * A low-contrast sky/cloud reflection painted into the puddle. Real planar
+ * reflection would need a second render pass; at this scale a soft, stretched
+ * sky map plus the physical env term reads more like water than a flat tint.
+ */
+function makePuddleReflectionTexture(size = 512) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const sky = ctx.createLinearGradient(0, 0, 0, size);
+  sky.addColorStop(0, '#dff4ff');
+  sky.addColorStop(0.35, '#a9d8ed');
+  sky.addColorStop(0.72, '#6fa9c0');
+  sky.addColorStop(1, '#4f8299');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, size, size);
+
+  let seed = 0x3c6ef372;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  // Soft cloud reflections, stretched horizontally by the water surface.
+  for (let i = 0; i < 26; i += 1) {
+    const x = random() * size;
+    const y = size * (0.08 + random() * 0.52);
+    const rx = 22 + random() * 90;
+    const ry = 5 + random() * 20;
+    const gradient = ctx.createRadialGradient(x, y, 0, x, y, rx);
+    gradient.addColorStop(0, `rgba(255,255,255,${0.18 + random() * 0.25})`);
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, ry / rx);
+    ctx.translate(-x, -y);
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(x, y, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // A distorted dark reflection of the bottle's shoulder.
+  const bottleReflection = ctx.createLinearGradient(size * 0.08, 0, size * 0.38, 0);
+  bottleReflection.addColorStop(0, 'rgba(33,52,37,0)');
+  bottleReflection.addColorStop(0.4, 'rgba(33,52,37,0.2)');
+  bottleReflection.addColorStop(0.75, 'rgba(33,52,37,0.08)');
+  bottleReflection.addColorStop(1, 'rgba(33,52,37,0)');
+  ctx.fillStyle = bottleReflection;
+  ctx.fillRect(size * 0.04, size * 0.12, size * 0.4, size * 0.72);
+
+  // A single soft sun glint.
+  const glint = ctx.createRadialGradient(size * 0.62, size * 0.3, 0, size * 0.62, size * 0.3, size * 0.2);
+  glint.addColorStop(0, 'rgba(255,255,250,0.5)');
+  glint.addColorStop(0.3, 'rgba(255,252,235,0.18)');
+  glint.addColorStop(1, 'rgba(255,252,235,0)');
+  ctx.fillStyle = glint;
+  ctx.fillRect(0, 0, size, size);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** White foam lace used at the impact point and as fine stream spray. */
+function makeFoamTexture(size = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  let seed = 0x9e3779b9;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < 80; i += 1) {
+    const angle = random() * Math.PI * 2;
+    const radius = Math.sqrt(random()) * size * 0.44;
+    const x = size / 2 + Math.cos(angle) * radius;
+    const y = size / 2 + Math.sin(angle) * radius * 0.66;
+    const r = 2 + Math.pow(random(), 1.8) * 13;
+    ctx.fillStyle = `rgba(245,253,255,${0.22 + random() * 0.6})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gradient.addColorStop(0, 'rgba(240,252,255,0.4)');
+  gradient.addColorStop(0.7, 'rgba(230,248,255,0.1)');
+  gradient.addColorStop(1, 'rgba(230,248,255,0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** Vertical streaks used as a scrolling highlight on the falling stream. */
+function makeFlowTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 64, 256);
+  let seed = 0x51ee7;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < 18; i += 1) {
+    const x = random() * 64;
+    const y = random() * 256;
+    const height = 18 + random() * 90;
+    const width = 0.8 + random() * 2.6;
+    const gradient = ctx.createLinearGradient(0, y, 0, y + height);
+    gradient.addColorStop(0, 'rgba(240,252,255,0)');
+    gradient.addColorStop(0.24, `rgba(240,252,255,${0.18 + random() * 0.34})`);
+    gradient.addColorStop(0.78, `rgba(240,252,255,${0.1 + random() * 0.2})`);
+    gradient.addColorStop(1, 'rgba(240,252,255,0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(x, y, width, height);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1, 4);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** A tube whose radius tapers from mouth to impact, with a travelling wobble. */
+function makeTaperedTube(
+  curve,
+  radius,
+  tubularSegments = 48,
+  radialSegments = 10,
+  endScale = 0.55,
+  time = 0,
+) {
   const geometry = new THREE.TubeGeometry(curve, tubularSegments, radius, radialSegments, false);
   const position = geometry.attributes.position;
   const center = new THREE.Vector3();
@@ -53,11 +247,18 @@ function makeTaperedTube(curve, radius, tubularSegments = 44, radialSegments = 8
   for (let i = 0; i < ringCount; i += 1) {
     const t = i / tubularSegments;
     curve.getPointAt(t, center);
-    const scale = lerp(1, endScale, Math.pow(t, 0.7));
+    const taper = lerp(1, endScale, Math.pow(t, 0.7));
+    const wobble = 1 + Math.sin(t * 26 - time * 17) * 0.09 + Math.sin(t * 53 + time * 9) * 0.035;
+    const neck = 1 - Math.pow(t, 0.55) * 0.06;
     for (let j = 0; j < radialCount; j += 1) {
       const index = i * radialCount + j;
       point.fromBufferAttribute(position, index);
-      point.sub(center).multiplyScalar(scale).add(center);
+      const angle = (j / radialSegments) * Math.PI * 2;
+      const ridge = 1 + Math.sin(angle * 3 + t * 20 - time * 12) * 0.035;
+      point.sub(center).multiplyScalar(taper * wobble * neck * ridge).add(center);
+      // A little sideways sway keeps the silhouette from reading as a rod.
+      point.x += Math.sin(t * Math.PI) * Math.sin(t * 16 - time * 4.2) * 0.7;
+      point.z += Math.sin(t * Math.PI) * Math.cos(t * 13 - time * 3.1) * 0.45;
       position.setXYZ(index, point.x, point.y, point.z);
     }
   }
@@ -74,6 +275,11 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
   let streamActive = false;
   let puddleTargetScale = 0;
   let surfaceRendered = false;
+  let streamTime = 0;
+
+  const foamTexture = makeFoamTexture(256);
+  const flowTexture = makeFlowTexture();
+  const puddleAlphaTexture = makePuddleAlphaTexture(512);
 
   // Plane equation: distance = (-1)·y + constant. Everything with y > constant
   // has negative signed distance and is cut away, leaving the water below H.
@@ -193,30 +399,66 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
   scene.add(streamGroup);
 
   const streamMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xbfe9ff,
-    roughness: 0.035,
+    color: 0xbde9ff,
+    roughness: 0.018,
     metalness: 0,
-    transmission: 0.2,
-    thickness: 4,
+    transmission: 0.5,
+    thickness: 6,
     ior: W.ior,
     transparent: true,
-    opacity: 0.62,
+    opacity: 0.74,
     clearcoat: 1,
-    clearcoatRoughness: 0.02,
+    clearcoatRoughness: 0.012,
+    envMapIntensity: 1.55,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
   const streamCoreMaterial = new THREE.MeshBasicMaterial({
-    color: 0xd9f4ff,
+    map: flowTexture,
+    color: 0xe9fbff,
     transparent: true,
-    opacity: 0.4,
+    opacity: 0.72,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const streamFoamMaterial = new THREE.MeshBasicMaterial({
+    map: flowTexture,
+    color: 0xf2fdff,
+    transparent: true,
+    opacity: 0.34,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
   });
   let streamMesh = null;
   let streamCore = null;
+  let streamFoam = null;
   let lastStreamGeometry = null;
   let lastStreamCoreGeometry = null;
+
+  // ── fine spray around the falling stream ───────────────────────────────
+  const sprayCount = 220;
+  const sprayPositions = new Float32Array(sprayCount * 3);
+  const sprayVelocities = new Float32Array(sprayCount * 3);
+  const sprayLife = new Float32Array(sprayCount);
+  for (let i = 0; i < sprayCount; i += 1) sprayPositions[i * 3 + 1] = -1000;
+  const sprayGeometry = new THREE.BufferGeometry();
+  sprayGeometry.setAttribute('position', new THREE.BufferAttribute(sprayPositions, 3));
+  const sprayMaterial = new THREE.PointsMaterial({
+    size: 2.4,
+    map: makeCircleTexture(64),
+    transparent: true,
+    opacity: 0.62,
+    depthWrite: false,
+    blending: THREE.NormalBlending,
+    sizeAttenuation: true,
+  });
+  const spray = new THREE.Points(sprayGeometry, sprayMaterial);
+  spray.name = 'water-stream-spray';
+  spray.frustumCulled = false;
+  scene.add(spray);
+  let sprayCursor = 0;
 
   // ── splash particles ───────────────────────────────────────────────────
   const splashCount = W.splashCount;
@@ -227,12 +469,12 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
   const splashGeometry = new THREE.BufferGeometry();
   splashGeometry.setAttribute('position', new THREE.BufferAttribute(splashPositions, 3));
   const splashMaterial = new THREE.PointsMaterial({
-    size: 4.2,
+    size: 3.4,
     map: makeCircleTexture(64),
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.82,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     sizeAttenuation: true,
   });
   const splash = new THREE.Points(splashGeometry, splashMaterial);
@@ -241,26 +483,159 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
   scene.add(splash);
   let splashCursor = 0;
 
-  // ── puddle + ripple rings ──────────────────────────────────────────────
-  const puddleMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x9fd8ff,
-    roughness: 0.025,
-    metalness: 0,
-    transmission: 0.72,
-    thickness: 2,
-    ior: W.ior,
+  // Softer, larger mist cloud around the impact; this is what makes a pour
+  // read as pressure rather than a perfectly clean glass tube meeting a disc.
+  const mistCount = 110;
+  const mistPositions = new Float32Array(mistCount * 3);
+  const mistVelocities = new Float32Array(mistCount * 3);
+  const mistLife = new Float32Array(mistCount);
+  for (let i = 0; i < mistCount; i += 1) mistPositions[i * 3 + 1] = -1000;
+  const mistGeometry = new THREE.BufferGeometry();
+  mistGeometry.setAttribute('position', new THREE.BufferAttribute(mistPositions, 3));
+  const mistMaterial = new THREE.PointsMaterial({
+    size: 9,
+    map: makeCircleTexture(64),
+    color: 0xeafaff,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.16,
+    depthWrite: false,
+    blending: THREE.NormalBlending,
+    sizeAttenuation: true,
+  });
+  const mist = new THREE.Points(mistGeometry, mistMaterial);
+  mist.name = 'water-impact-mist';
+  mist.frustumCulled = false;
+  scene.add(mist);
+  let mistCursor = 0;
+
+  // ── puddle, wet ground, foam and ripple rings ──────────────────────────
+  // A dark wet-soil decal sits under the water so the puddle darkens the turf
+  // instead of floating on it as a flat translucent disc.
+  const wetPatchMaterial = new THREE.MeshBasicMaterial({
+    color: 0x10210f,
+    transparent: true,
+    opacity: 0.8,
+    alphaMap: puddleAlphaTexture,
     depthWrite: false,
     side: THREE.DoubleSide,
+    toneMapped: true,
   });
-  const puddle = new THREE.Mesh(new THREE.CircleGeometry(1, 64), puddleMaterial);
+  const wetPatch = new THREE.Mesh(new THREE.CircleGeometry(1, 96), wetPatchMaterial);
+  wetPatch.name = 'water-wet-ground';
+  wetPatch.rotation.set(-Math.PI / 2, 0, 0.32);
+  wetPatch.position.set(160, 0.31, 45);
+  wetPatch.scale.setScalar(0.001);
+  wetPatch.visible = false;
+  wetPatch.renderOrder = 1;
+  scene.add(wetPatch);
+
+  const puddleMaterial = new THREE.ShaderMaterial({
+    name: 'AQUA_PURE_PUDDLE',
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    toneMapped: true,
+    uniforms: {
+      uAlpha: { value: puddleAlphaTexture },
+      uTime: { value: 0 },
+      uOpacity: { value: 0.88 },
+      uSkyTop: { value: new THREE.Color('#8fd4ff') },
+      uSkyHorizon: { value: new THREE.Color('#1679b0') },
+      uDeep: { value: new THREE.Color('#04304a') },
+      uSunDirection: { value: new THREE.Vector3(0.44, 0.78, 0.34).normalize() },
+      uSunColor: { value: new THREE.Color('#fff3d6') },
+    },
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vWorldPosition;
+      void main() {
+        vUv = uv;
+        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+        vWorldPosition = worldPosition.xyz;
+        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uAlpha;
+      uniform float uTime;
+      uniform float uOpacity;
+      uniform vec3 uSkyTop;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uDeep;
+      uniform vec3 uSunDirection;
+      uniform vec3 uSunColor;
+      varying vec2 vUv;
+      varying vec3 vWorldPosition;
+
+      void main() {
+        float alphaMask = texture2D(uAlpha, vUv).g;
+        vec3 viewDir = normalize(cameraPosition - vWorldPosition);
+
+        // Rippled water normal: a handful of travelling cross-waves.
+        float nx = sin(vUv.x * 42.0 + uTime * 1.55) * 0.032
+                 + sin(vUv.y * 67.0 - uTime * 1.1) * 0.024;
+        float nz = cos(vUv.y * 39.0 + uTime * 1.35) * 0.03
+                 + cos(vUv.x * 58.0 - uTime * 0.85) * 0.022;
+        vec3 normal = normalize(vec3(nx, 1.0, nz));
+
+        float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 3.2);
+        vec3 sky = mix(uSkyHorizon, uSkyTop, clamp(vUv.y * 0.8 + 0.1, 0.0, 1.0));
+        float cloud = sin(vUv.x * 13.0 + uTime * 0.18) * sin(vUv.y * 9.0 - uTime * 0.14);
+        sky = mix(sky, vec3(1.0), smoothstep(0.15, 0.9, cloud * 0.5 + 0.5) * 0.26);
+
+        vec3 color = mix(uDeep, sky, 0.6 + fresnel * 0.3);
+
+        // Sun glint on the small wave facets.
+        vec3 reflected = reflect(-viewDir, normal);
+        float glint = pow(max(dot(reflected, normalize(uSunDirection)), 0.0), 80.0);
+        color += uSunColor * glint * 1.15;
+
+        // A soft, vertical bottle silhouette in the near-left lobe.
+        float bottleReflection = (1.0 - smoothstep(0.0, 0.16, abs(vUv.x - 0.22)))
+          * smoothstep(0.08, 0.38, vUv.y)
+          * (1.0 - smoothstep(0.58, 0.84, vUv.y));
+        color = mix(color, vec3(0.035, 0.075, 0.045), bottleReflection * 0.42);
+
+        // A pair of soft concentric ripples keeps the surface alive.
+        vec2 centered = vUv - 0.5;
+        float rings = sin(length(centered * vec2(1.0, 0.72)) * 88.0 - uTime * 3.2);
+        color += vec3(0.08, 0.12, 0.13) * smoothstep(0.7, 1.0, rings) * 0.22;
+
+        float edge = smoothstep(0.0, 0.32, alphaMask);
+        gl_FragColor = vec4(color, edge * uOpacity);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+  const puddle = new THREE.Mesh(new THREE.CircleGeometry(1, 96), puddleMaterial);
   puddle.name = 'water-puddle';
-  puddle.rotation.x = -Math.PI / 2;
+  puddle.rotation.set(-Math.PI / 2, 0, 0.32);
   puddle.position.set(160, 0.52, 45);
   puddle.scale.setScalar(0.001);
   puddle.visible = false;
+  puddle.renderOrder = 2;
   scene.add(puddle);
+
+  const foamMaterial = new THREE.MeshBasicMaterial({
+    map: foamTexture,
+    color: 0xf2fdff,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.NormalBlending,
+    side: THREE.DoubleSide,
+    toneMapped: true,
+  });
+  const impactFoam = new THREE.Mesh(new THREE.CircleGeometry(1, 64), foamMaterial);
+  impactFoam.name = 'water-impact-foam';
+  impactFoam.rotation.x = -Math.PI / 2;
+  impactFoam.position.set(160, 0.66, 45);
+  impactFoam.scale.setScalar(0.001);
+  impactFoam.visible = false;
+  impactFoam.renderOrder = 7;
+  scene.add(impactFoam);
+  let foamPhase = 0;
 
   const rippleMaterial = new THREE.MeshBasicMaterial({
     color: 0xdcf6ff,
@@ -270,13 +645,14 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
     side: THREE.DoubleSide,
   });
   const ripples = [];
-  for (let i = 0; i < 3; i += 1) {
-    const ripple = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 48), rippleMaterial.clone());
+  const rippleCount = 5;
+  for (let i = 0; i < rippleCount; i += 1) {
+    const ripple = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 64), rippleMaterial.clone());
     ripple.rotation.x = -Math.PI / 2;
     ripple.position.set(160, 0.56, 45);
     ripple.visible = false;
     scene.add(ripple);
-    ripples.push({ mesh: ripple, phase: i / 3 });
+    ripples.push({ mesh: ripple, phase: i / rippleCount, speed: 0.68 + i * 0.08 });
   }
 
   // ── volume mathematics ─────────────────────────────────────────────────
@@ -447,6 +823,7 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
   const control = new THREE.Vector3();
 
   function updateStream(dt, tiltAngle) {
+    streamTime += dt;
     const active =
       streamActive &&
       volume > fullVolume * 0.0015 &&
@@ -458,16 +835,17 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
     mouthWorld.copy(spoutLocal);
     bottleRoot.localToWorld(mouthWorld);
     const spread = clamp(tiltAngle / THREE.MathUtils.degToRad(W.pourTiltDeg), 0, 1);
-    landing.set(mouthWorld.x + 58 + 32 * spread, 0.7, mouthWorld.z + 45);
+    landing.set(mouthWorld.x + 25 + 27 * spread, 0.7, mouthWorld.z + 18);
     control.set(
-      (mouthWorld.x + landing.x) / 2 + 6,
-      Math.max(30, mouthWorld.y * 0.62),
-      (mouthWorld.z + landing.z) / 2 + 12,
+      (mouthWorld.x + landing.x) / 2 + 11,
+      Math.max(26, mouthWorld.y * 0.52),
+      (mouthWorld.z + landing.z) / 2 + 7,
     );
 
     const curve = new THREE.QuadraticBezierCurve3(mouthWorld.clone(), control.clone(), landing.clone());
-    const geometry = makeTaperedTube(curve, W.streamRadius, 44, 8, 0.52);
-    const coreGeometry = makeTaperedTube(curve, W.streamRadius * 0.34, 32, 6, 0.4);
+    const geometry = makeTaperedTube(curve, W.streamRadius, 56, 12, 0.5, streamTime);
+    const coreGeometry = makeTaperedTube(curve, W.streamRadius * 0.52, 46, 10, 0.42, streamTime);
+    const foamGeometry = makeTaperedTube(curve, W.streamRadius * 1.03, 52, 12, 0.52, streamTime);
 
     if (!streamMesh) {
       streamMesh = new THREE.Mesh(geometry, streamMaterial);
@@ -480,33 +858,111 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
       streamCore.frustumCulled = false;
       streamCore.renderOrder = 9;
       streamGroup.add(streamCore);
+      streamFoam = new THREE.Mesh(foamGeometry, streamFoamMaterial);
+      streamFoam.name = 'water-stream-foam';
+      streamFoam.frustumCulled = false;
+      streamFoam.renderOrder = 10;
+      streamGroup.add(streamFoam);
     } else {
       streamMesh.geometry.dispose();
       streamMesh.geometry = geometry;
       streamCore.geometry.dispose();
       streamCore.geometry = coreGeometry;
+      streamFoam.geometry.dispose();
+      streamFoam.geometry = foamGeometry;
     }
     lastStreamGeometry = geometry;
     lastStreamCoreGeometry = coreGeometry;
 
+    flowTexture.offset.y = -streamTime * 1.8;
     spawnSplash(dt);
+    spawnSpray(curve, dt);
+    spawnMist(dt);
     updatePuddleTarget();
   }
 
+  const sprayPoint = new THREE.Vector3();
+
+  function spawnSpray(curve, dt) {
+    let budget = Math.max(0, Math.round(dt * 190));
+    while (budget > 0) {
+      const index = sprayCursor % sprayCount;
+      sprayCursor += 1;
+      const t = 0.12 + Math.random() * 0.8;
+      curve.getPointAt(t, sprayPoint);
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 1 + Math.random() * 4.5;
+      sprayPositions[index * 3] = sprayPoint.x + Math.cos(angle) * radius;
+      sprayPositions[index * 3 + 1] = sprayPoint.y + (Math.random() - 0.5) * 2;
+      sprayPositions[index * 3 + 2] = sprayPoint.z + Math.sin(angle) * radius;
+      sprayVelocities[index * 3] = Math.cos(angle) * (8 + Math.random() * 26);
+      sprayVelocities[index * 3 + 1] = -8 + Math.random() * 26;
+      sprayVelocities[index * 3 + 2] = Math.sin(angle) * (8 + Math.random() * 26);
+      sprayLife[index] = 0.28 + Math.random() * 0.62;
+      budget -= 1;
+    }
+  }
+
+  function spawnMist(dt) {
+    let budget = Math.max(0, Math.round(dt * 90));
+    while (budget > 0) {
+      const index = mistCursor % mistCount;
+      mistCursor += 1;
+      const angle = Math.random() * Math.PI * 2;
+      mistPositions[index * 3] = landing.x + (Math.random() - 0.5) * 12;
+      mistPositions[index * 3 + 1] = landing.y + 2 + Math.random() * 6;
+      mistPositions[index * 3 + 2] = landing.z + (Math.random() - 0.5) * 12;
+      mistVelocities[index * 3] = Math.cos(angle) * (6 + Math.random() * 16);
+      mistVelocities[index * 3 + 1] = 4 + Math.random() * 18;
+      mistVelocities[index * 3 + 2] = Math.sin(angle) * (6 + Math.random() * 16);
+      mistLife[index] = 0.35 + Math.random() * 0.5;
+      budget -= 1;
+    }
+  }
+
+  function updateMist(dt) {
+    for (let i = 0; i < mistCount; i += 1) {
+      if (mistLife[i] <= 0) continue;
+      mistLife[i] -= dt;
+      mistVelocities[i * 3 + 1] -= 55 * dt;
+      mistPositions[i * 3] += mistVelocities[i * 3] * dt;
+      mistPositions[i * 3 + 1] += mistVelocities[i * 3 + 1] * dt;
+      mistPositions[i * 3 + 2] += mistVelocities[i * 3 + 2] * dt;
+      if (mistLife[i] <= 0) mistPositions[i * 3 + 1] = -1000;
+    }
+    mistGeometry.attributes.position.needsUpdate = true;
+  }
+
+  function updateSpray(dt) {
+    for (let i = 0; i < sprayCount; i += 1) {
+      if (sprayLife[i] <= 0) continue;
+      sprayLife[i] -= dt;
+      sprayVelocities[i * 3 + 1] -= 360 * dt;
+      sprayPositions[i * 3] += sprayVelocities[i * 3] * dt;
+      sprayPositions[i * 3 + 1] += sprayVelocities[i * 3 + 1] * dt;
+      sprayPositions[i * 3 + 2] += sprayVelocities[i * 3 + 2] * dt;
+      if (sprayPositions[i * 3 + 1] < 0.35 || sprayLife[i] <= 0) {
+        sprayPositions[i * 3 + 1] = -1000;
+        sprayLife[i] = 0;
+      }
+    }
+    sprayGeometry.attributes.position.needsUpdate = true;
+  }
+
   function spawnSplash(dt) {
-    let budget = Math.max(1, Math.round(dt * 220));
+    let budget = Math.max(1, Math.round(dt * 760));
     while (budget > 0) {
       const index = splashCursor % splashCount;
       splashCursor += 1;
       const angle = Math.random() * Math.PI * 2;
-      const speed = 40 + Math.random() * 120;
-      splashPositions[index * 3] = landing.x + (Math.random() - 0.5) * 9;
+      const speed = 25 + Math.random() * 135;
+      splashPositions[index * 3] = landing.x + (Math.random() - 0.5) * 11;
       splashPositions[index * 3 + 1] = landing.y + 1;
-      splashPositions[index * 3 + 2] = landing.z + (Math.random() - 0.5) * 9;
-      splashVelocities[index * 3] = Math.cos(angle) * speed * 0.6;
-      splashVelocities[index * 3 + 1] = 38 + Math.random() * 130;
-      splashVelocities[index * 3 + 2] = Math.sin(angle) * speed * 0.6;
-      splashLife[index] = 0.4 + Math.random() * 0.55;
+      splashPositions[index * 3 + 2] = landing.z + (Math.random() - 0.5) * 11;
+      splashVelocities[index * 3] = Math.cos(angle) * speed * 0.7;
+      splashVelocities[index * 3 + 1] = 28 + Math.random() * 150;
+      splashVelocities[index * 3 + 2] = Math.sin(angle) * speed * 0.7;
+      splashLife[index] = 0.32 + Math.random() * 0.58;
       budget -= 1;
     }
   }
@@ -529,38 +985,60 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
 
   function updatePuddleTarget() {
     const fraction = clamp(poured / fullVolume, 0, 1);
-    puddleTargetScale = 34 + 132 * Math.sqrt(fraction);
+    puddleTargetScale = 42 + 150 * Math.sqrt(fraction);
     puddle.position.set(landing.x, 0.52, landing.z);
-    for (const ripple of ripples) ripple.mesh.position.set(landing.x, 0.56, landing.z);
+    wetPatch.position.set(landing.x, 0.3, landing.z);
+    impactFoam.position.set(landing.x, 0.68, landing.z);
+    for (const ripple of ripples) ripple.mesh.position.set(landing.x, 0.58, landing.z);
   }
 
   function updatePuddle(dt) {
-    if (streamGroup.visible) {
-      puddle.visible = puddleTargetScale > 1;
-      const scale = Math.max(0.001, lerp(puddle.scale.x, puddleTargetScale, Math.min(1, dt * 2.2)));
-      puddle.scale.set(scale, scale * 0.72, 1);
-      puddle.material.opacity = lerp(puddle.material.opacity, 0.48, Math.min(1, dt * 2));
+    puddleMaterial.uniforms.uTime.value += dt;
+    const streaming = streamGroup.visible;
+    if (puddleTargetScale > 1) {
+      puddle.visible = true;
+      wetPatch.visible = true;
+      const rate = streaming ? 2.2 : 1.3;
+      const scale = Math.max(0.001, lerp(puddle.scale.x, puddleTargetScale, Math.min(1, dt * rate)));
+      puddle.scale.set(scale, scale * 0.7, 1);
+      wetPatch.scale.set(scale * 1.34, scale * 1.08, 1);
+      puddleMaterial.uniforms.uOpacity.value = lerp(
+        puddleMaterial.uniforms.uOpacity.value,
+        streaming ? 0.82 : 0.74,
+        Math.min(1, dt * 2),
+      );
+      wetPatchMaterial.opacity = lerp(
+        wetPatchMaterial.opacity,
+        streaming ? 0.8 : 0.52,
+        Math.min(1, dt * 1.5),
+      );
     } else {
-      if (puddleTargetScale > 1) {
-        puddle.visible = true;
-        const scale = Math.max(
-          0.001,
-          lerp(puddle.scale.x, puddleTargetScale, Math.min(1, dt * 1.4)),
-        );
-        puddle.scale.set(scale, scale * 0.72, 1);
-      }
-      puddle.material.opacity = lerp(puddle.material.opacity, 0.38, Math.min(1, dt * 0.9));
+      puddle.visible = false;
+      wetPatch.visible = false;
     }
+
+    if (streaming) {
+      foamPhase += dt * 2.1;
+      impactFoam.visible = true;
+      const foamScale = 22 + Math.sin(foamPhase * 0.7) * 6 + Math.min(24, puddleTargetScale * 0.08);
+      impactFoam.scale.setScalar(foamScale);
+      impactFoam.rotation.z += dt * 0.45;
+      foamMaterial.opacity = lerp(foamMaterial.opacity, 0.78, Math.min(1, dt * 4));
+    } else {
+      foamMaterial.opacity = lerp(foamMaterial.opacity, 0, Math.min(1, dt * 2.5));
+      if (foamMaterial.opacity < 0.01) impactFoam.visible = false;
+    }
+
     for (const ripple of ripples) {
-      if (!streamGroup.visible) {
+      if (!streaming) {
         ripple.mesh.visible = false;
         continue;
       }
-      ripple.phase = (ripple.phase + dt * 0.85) % 1;
-      const scale = 4 + ripple.phase * puddleTargetScale * 1.35;
+      ripple.phase = (ripple.phase + dt * ripple.speed) % 1;
+      const scale = 4 + ripple.phase * puddleTargetScale * 1.45;
       ripple.mesh.visible = true;
-      ripple.mesh.scale.setScalar(scale);
-      ripple.mesh.material.opacity = 0.22 * (1 - ripple.phase);
+      ripple.mesh.scale.set(scale, scale * 0.82, 1);
+      ripple.mesh.material.opacity = 0.36 * (1 - ripple.phase);
     }
   }
 
@@ -585,11 +1063,15 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
     volume = fullVolume * clamped;
     poured = Math.max(0, fullVolume - volume);
     if (volume <= 0) {
-      puddleTargetScale = 160;
+      puddleTargetScale = 186;
       puddle.position.set(160, 0.52, 45);
-      puddle.scale.set(160, 115, 1);
-      puddle.material.opacity = 0.38;
+      puddle.scale.set(186, 130, 1);
+      puddleMaterial.uniforms.uOpacity.value = 0.76;
       puddle.visible = true;
+      wetPatch.position.set(160, 0.3, 45);
+      wetPatch.scale.set(249, 202, 1);
+      wetPatch.visible = true;
+      wetPatchMaterial.opacity = 0.32;
     }
   }
 
@@ -599,8 +1081,12 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
     streamActive = false;
     streamGroup.visible = false;
     puddle.visible = false;
+    wetPatch.visible = false;
+    impactFoam.visible = false;
     puddle.scale.setScalar(0.001);
+    wetPatch.scale.setScalar(0.001);
     puddleTargetScale = 0;
+    foamMaterial.opacity = 0;
     for (const ripple of ripples) {
       ripple.mesh.visible = false;
       ripple.phase = 0;
@@ -610,6 +1096,16 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
       splashPositions[i * 3 + 1] = -1000;
     }
     splashGeometry.attributes.position.needsUpdate = true;
+    for (let i = 0; i < sprayCount; i += 1) {
+      sprayLife[i] = 0;
+      sprayPositions[i * 3 + 1] = -1000;
+    }
+    sprayGeometry.attributes.position.needsUpdate = true;
+    for (let i = 0; i < mistCount; i += 1) {
+      mistLife[i] = 0;
+      mistPositions[i * 3 + 1] = -1000;
+    }
+    mistGeometry.attributes.position.needsUpdate = true;
   }
 
   function update(dt, { tiltAngle = 0, pouring = false } = {}) {
@@ -641,6 +1137,8 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
     updateSurface(height);
     updateStream(dt, tiltAngle);
     updateSplash(dt);
+    updateSpray(dt);
+    updateMist(dt);
     updatePuddle(dt);
 
     return {
@@ -678,13 +1176,31 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
       if (streamMesh) {
         streamMesh.geometry.dispose();
         streamCore.geometry.dispose();
+        streamFoam.geometry.dispose();
       }
       streamMaterial.dispose();
       streamCoreMaterial.dispose();
+      streamFoamMaterial.dispose();
       splashGeometry.dispose();
+      splashMaterial.map?.dispose();
       splashMaterial.dispose();
+      sprayGeometry.dispose();
+      sprayMaterial.map?.dispose();
+      sprayMaterial.dispose();
+      mistGeometry.dispose();
+      mistMaterial.map?.dispose();
+      mistMaterial.dispose();
+      puddleAlphaTexture.dispose();
       puddle.geometry.dispose();
       puddleMaterial.dispose();
+      wetPatch.geometry.dispose();
+      wetPatchMaterial.alphaMap?.dispose();
+      wetPatchMaterial.dispose();
+      impactFoam.geometry.dispose();
+      foamMaterial.map?.dispose();
+      foamMaterial.dispose();
+      foamTexture.dispose();
+      flowTexture.dispose();
       for (const ripple of ripples) {
         ripple.mesh.geometry.dispose();
         ripple.mesh.material.dispose();
@@ -692,3 +1208,10 @@ export function createWaterSystem({ scene, bottleRoot, config = CONFIG } = {}) {
     },
   };
 }
+
+
+
+
+
+
+

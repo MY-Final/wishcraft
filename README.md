@@ -79,10 +79,12 @@
 - **瓶身**：`LatheGeometry` 封闭薄壳（0.35mm 壁厚、128 径向段）、真实 3.5 圈螺旋螺纹、5 个瓶底花瓣脚、±0.15mm 顶点噪声、两侧捏痕
 - **未开封**：蓝色瓶盖 64 条防滑凸纹、8 个完整防盗环连接桥、20 个内侧卡齿；开盖时连接桥断裂，防盗环留在瓶颈
 - **水**：水体与内壁贴合，世界水平自由表面（中心上凸 0.5mm 弯月面）；倾斜时每帧重建水面，水体用世界空间裁剪面裁切
-- **倒水**：瓶口动态水柱、水花粒子、草地水洼与涟漪；可停止、可重置
-- **环境**：程序化天空/太阳光晕、15 组程序化云、26000mm 草地与 2200 株近景草叶、PMREM 户外环境反射
+- **倒水**：带时间扰动与泡沫高光的锥形水柱、水柱喷雾、水花、落地薄雾、自定义水面 shader 水洼（天空反射、移动波纹、5 圈涟漪）；可停止、可重置
+- **环境**：程序化天空/太阳光晕、15 组程序化云、26000mm 草地 + 5200 组三维近景草簇 + 2200 组远景草簇（草纹理 bump、踏痕清空区、野花）、PMREM 户外环境反射
+- **反馈迭代**：已按 [issue #4](https://github.com/MY-Final/wishcraft/issues/4) 的反馈重做草地与倒水表现；详细对照见项目 README
 - **技术**：原生 HTML/CSS/JS + ES Modules + 本地 Three.js r187；无构建步骤、无外部贴图/模型、纯静态
-- **入口**：`projects/aqua-pure/`；项目文档见 `projects/aqua-pure/README.md`
+- **验收**：硬件 WebGL 2 浏览器验收 **26/26 PASS**（0 failed，零 console/page error）；Intel UHD 770 / 1440×900 实测约 25 FPS，视觉细节优先
+- **入口**：`projects/aqua-pure/`；项目文档见 `projects/aqua-pure/README.md` 与 `projects/aqua-pure/docs/QA_REPORT.md`
 
 ![AQUA PURE](site/assets/covers/aqua-pure.jpg)
 
