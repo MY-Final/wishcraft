@@ -1,0 +1,710 @@
+<!doctype html>
+<html
+  lang="en"
+  data-ready="false"
+  data-quality="high"
+  data-panels="open"
+  data-panel-left="open"
+  data-panel-right="open"
+  data-hud="visible"
+  data-mode="interactive"
+  data-selection="none"
+  data-cinema="false"
+  data-playing="false"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090a" />
+    <meta name="color-scheme" content="dark" />
+    <title>PISTOL LAB — PL-01 Meridian · Interactive 3D Exploded View</title>
+    <meta
+      name="description"
+      content="PISTOL LAB is an interactive 3D exploded-view study of PL-01 Meridian, a non-functional precision display object. Inspect, isolate and reassemble nineteen procedurally modelled components in a real-time WebGL2 studio."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090a'/%3E%3Cpath d='M8 23V9h11l5 5v9h-5v-9H13v9z' fill='%23c8a46a'/%3E%3Ccircle cx='23' cy='23' r='2.5' fill='none' stroke='%23ede9e2'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/inter-tight-400-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/ibm-plex-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">PISTOL LAB requires JavaScript and a hardware-accelerated WebGL2 browser.</div>
+    </noscript>
+
+    <main id="app" class="app">
+      <canvas
+        id="gl"
+        class="viewport"
+        aria-label="Interactive 3D exploded view of the non-functional PL-01 Meridian display object"
+      ></canvas>
+
+      <div class="studio-fallback" aria-hidden="true"></div>
+
+      <div id="ui" class="ui">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none">
+                <path d="M7 36V8h19l11 11v17h-9V21H16v15z" stroke="currentColor" stroke-width="1.1" />
+                <circle cx="33.5" cy="33.5" r="3.2" stroke="currentColor" stroke-width="1.1" />
+                <path d="M33.5 27v-4M33.5 44v-4M27 33.5h-4M44 33.5h-4" stroke="currentColor" stroke-width="0.7" opacity=".55" />
+              </svg>
+            </div>
+            <div class="brand__text">
+              <h1 class="brand__title">PISTOL <span>LAB</span></h1>
+              <p class="brand__sub mono">PRECISION DISPLAY SYSTEMS</p>
+            </div>
+            <span class="brand__rule" aria-hidden="true"></span>
+            <div class="model-id">
+              <div class="model-id__line">
+                <span class="mono model-id__number">PL—01</span>
+                <strong class="model-id__name">MERIDIAN</strong>
+              </div>
+              <p class="model-id__meta mono">
+                <span class="model-id__dot" aria-hidden="true"></span>
+                NON-FUNCTIONAL DISPLAY OBJECT
+              </p>
+            </div>
+          </div>
+
+          <div class="datum" aria-hidden="true">
+            <span class="datum__label mono">DATUM / <b id="view-label">HERO</b></span>
+            <div class="datum__ruler">
+              <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+            </div>
+          </div>
+
+          <div class="topbar__actions">
+            <div class="menu-anchor">
+              <button
+                class="tool-button tool-button--wide"
+                type="button"
+                data-action="toggle-menu"
+                data-menu="view-popover"
+                aria-expanded="false"
+                aria-controls="view-popover"
+              >
+                <span class="tool-button__icon" aria-hidden="true">◎</span>
+                <span>VIEW</span>
+                <span class="tool-button__chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="view-popover" class="popover popover--views" hidden>
+                <p class="popover__eyebrow mono">CAMERA PRESETS</p>
+                <button type="button" data-action="camera" data-camera="hero"><span class="mono">01</span> Hero View <kbd>1</kbd></button>
+                <button type="button" data-action="camera" data-camera="side"><span class="mono">02</span> Side View <kbd>2</kbd></button>
+                <button type="button" data-action="camera" data-camera="top"><span class="mono">03</span> Top View <kbd>3</kbd></button>
+                <button type="button" data-action="camera" data-camera="front"><span class="mono">04</span> Front View <kbd>4</kbd></button>
+                <button type="button" data-action="camera" data-camera="exploded"><span class="mono">05</span> Exploded View <kbd>5</kbd></button>
+                <button type="button" data-action="camera" data-camera="inspection"><span class="mono">06</span> Inspection View <kbd>6</kbd></button>
+              </div>
+            </div>
+
+            <div class="menu-anchor">
+              <button
+                class="tool-button tool-button--wide"
+                type="button"
+                data-action="toggle-menu"
+                data-menu="quality-popover"
+                aria-expanded="false"
+                aria-controls="quality-popover"
+              >
+                <span class="tool-button__icon" aria-hidden="true">◫</span>
+                <span id="quality-label">HIGH</span>
+                <span class="tool-button__chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="quality-popover" class="popover popover--quality" hidden>
+                <p class="popover__eyebrow mono">RENDER PROFILE</p>
+                <button type="button" data-action="quality" data-quality="standard">
+                  <span><b>STANDARD</b><small>Integrated GPU · 60 fps target</small></span>
+                </button>
+                <button type="button" data-action="quality" data-quality="high">
+                  <span><b>HIGH</b><small>Discrete GPU · 60 fps target</small></span>
+                </button>
+                <button type="button" data-action="quality" data-quality="cinematic">
+                  <span><b>CINEMATIC</b><small>Maximum image quality · 30–60 fps</small></span>
+                </button>
+                <div class="popover__foot mono">
+                  <span>ADAPTIVE <span id="quality-adaptive-state">ON</span></span>
+                  <span id="quality-resolution">—</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="icon-button" type="button" data-action="fullscreen" aria-label="Toggle fullscreen" data-tip="Fullscreen">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg>
+            </button>
+            <button class="icon-button" type="button" data-action="help" aria-label="Open help and shortcuts" data-tip="Help">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" /><path d="M7.8 7.4a2.3 2.3 0 1 1 3.4 2.1c-.8.5-1.2.9-1.2 1.9M10 14.5v.1" /></svg>
+            </button>
+            <button class="icon-button" type="button" data-action="settings" aria-label="Open settings" data-tip="Settings">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.4" /><path d="M10 2.8v1.5M10 15.7v1.5M2.8 10h1.5M15.7 10h1.5M4.9 4.9l1.1 1.1M14 14l1.1 1.1M15.1 4.9 14 6M6 14l-1.1 1.1" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <aside id="panel-left" class="panel panel--left" aria-label="Assembly hierarchy">
+          <div class="panel__head">
+            <div>
+              <p class="eyebrow mono">01 / ASSEMBLY</p>
+              <h2>Component Tree</h2>
+            </div>
+            <button class="panel__collapse" type="button" data-action="toggle-panel" data-panel="left" aria-label="Collapse component tree" aria-expanded="true">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+          </div>
+
+          <div class="assembly-meta">
+            <span><b id="assembly-count">19</b> COMPONENTS</span>
+            <span><b>03</b> ASSEMBLIES</span>
+            <span class="assembly-meta__status"><i aria-hidden="true"></i> INDEXED</span>
+          </div>
+
+          <label class="search" for="part-search">
+            <span class="mono">FIND COMPONENT</span>
+            <span class="search__field">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+              <input id="part-search" type="search" placeholder="Slide, grip, core…" autocomplete="off" spellcheck="false" />
+              <kbd>/</kbd>
+            </span>
+          </label>
+          <div id="search-status" class="search-status mono" role="status" aria-live="polite"></div>
+
+          <div class="layer-switch" role="group" aria-label="Explosion layer">
+            <button type="button" data-explode-mode="assembled" aria-pressed="true"><span class="mono">00</span> FULL</button>
+            <button type="button" data-explode-mode="shell" aria-pressed="false"><span class="mono">01</span> SHELL</button>
+            <button type="button" data-explode-mode="module" aria-pressed="false"><span class="mono">02</span> MODULE</button>
+            <button type="button" data-explode-mode="full" aria-pressed="false"><span class="mono">03</span> OPEN</button>
+          </div>
+
+          <div id="tree" class="tree" role="tree" aria-label="Model component hierarchy"></div>
+
+          <div class="panel__foot">
+            <button type="button" data-action="show-all">SHOW ALL</button>
+            <button type="button" data-action="reset-all">RESET ALL</button>
+          </div>
+        </aside>
+
+        <aside id="panel-right" class="panel panel--right" aria-label="Component inspector">
+          <div class="panel__head">
+            <div>
+              <p class="eyebrow mono">02 / INSPECTOR</p>
+              <h2>Component Dossier</h2>
+            </div>
+            <button class="panel__collapse" type="button" data-action="toggle-panel" data-panel="right" aria-label="Collapse component inspector" aria-expanded="true">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+          </div>
+
+          <div id="inspector-empty" class="inspector-empty">
+            <div class="dossier-mark" aria-hidden="true">
+              <span>PL—01</span>
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="42" stroke="currentColor" stroke-width=".6" opacity=".5" />
+                <circle cx="60" cy="60" r="24" stroke="currentColor" stroke-width=".6" opacity=".35" stroke-dasharray="2 4" />
+                <path d="M60 8v22M60 90v22M8 60h22M90 60h22" stroke="currentColor" stroke-width=".6" opacity=".4" />
+                <path d="M60 60 83 46M60 60 42 83" stroke="currentColor" stroke-width=".8" />
+                <circle cx="60" cy="60" r="2.4" fill="currentColor" />
+              </svg>
+            </div>
+            <p class="eyebrow mono">MODEL DOSSIER / NON-FUNCTIONAL</p>
+            <h3>Meridian</h3>
+            <p class="inspector-empty__zh">精密工业展示模型 · 无机械功能</p>
+            <p class="inspector-empty__copy">
+              A study in mass, tolerance and negative space. Nineteen display components describe a modular precision object. Every surface is generated in real time — nothing here forms a working mechanism.
+            </p>
+            <dl class="dossier-stats">
+              <div><dt>COMPONENTS</dt><dd>19</dd></div>
+              <div><dt>ASSEMBLIES</dt><dd>03</dd></div>
+              <div><dt>GEOMETRY</dt><dd id="dossier-tris">—</dd></div>
+              <div><dt>SURFACE</dt><dd>04</dd></div>
+            </dl>
+            <div class="empty-hint">
+              <span class="mono">INSPECTION</span>
+              <p>Select a component in the viewport or the tree. Drag a component to move it; release to magnetise it home.</p>
+            </div>
+            <div class="nonfunctional-note">
+              <span class="mono">NOTICE</span>
+              <p>No working fire-control mechanism, internal connection specification or reproducible assembly procedure is represented. Display geometry only.</p>
+            </div>
+          </div>
+
+          <div id="inspector-detail" class="inspector" hidden>
+            <div class="part-heading">
+              <div class="part-heading__meta mono">
+                <span id="part-index">PL—01 / 00</span>
+                <span id="part-group">ASSEMBLY</span>
+              </div>
+              <h3 id="part-name">—</h3>
+              <p id="part-sub">Display component</p>
+            </div>
+
+            <div class="part-flags mono">
+              <span id="part-visibility" class="flag">VISIBLE</span>
+              <span id="part-material" class="flag">MATERIAL</span>
+              <span id="part-layer" class="flag">SHELL</span>
+            </div>
+
+            <dl class="spec-grid">
+              <div><dt>PART ID</dt><dd id="part-id">—</dd></div>
+              <div><dt>FINISH</dt><dd id="part-finish">—</dd></div>
+              <div><dt>DISPLAY MASS</dt><dd id="part-mass">—</dd></div>
+              <div><dt>TRIANGLES</dt><dd id="part-tris">—</dd></div>
+            </dl>
+
+            <p id="part-desc" class="part-desc">—</p>
+            <p class="part-desc-zh" id="part-desc-zh"></p>
+
+            <div class="control-block">
+              <div class="block-head">
+                <span class="mono">ORIENTATION</span>
+                <button type="button" data-action="reset-part">RESET</button>
+              </div>
+              <div class="rotate-grid" role="group" aria-label="Rotate selected component">
+                <button type="button" data-action="rotate-part" data-axis="x" data-dir="-1" aria-label="Rotate X negative">−X</button>
+                <button type="button" data-action="rotate-part" data-axis="x" data-dir="1" aria-label="Rotate X positive">+X</button>
+                <button type="button" data-action="rotate-part" data-axis="y" data-dir="-1" aria-label="Rotate Y negative">−Y</button>
+                <button type="button" data-action="rotate-part" data-axis="y" data-dir="1" aria-label="Rotate Y positive">+Y</button>
+                <button type="button" data-action="rotate-part" data-axis="z" data-dir="-1" aria-label="Rotate Z negative">−Z</button>
+                <button type="button" data-action="rotate-part" data-axis="z" data-dir="1" aria-label="Rotate Z positive">+Z</button>
+              </div>
+
+              <label class="range-row" for="part-opacity">
+                <span class="mono">OPACITY</span>
+                <input id="part-opacity" type="range" min="10" max="100" step="1" value="100" />
+                <output id="opacity-value" for="part-opacity">100%</output>
+              </label>
+              <label class="range-row" for="part-scale">
+                <span class="mono">DETAIL SCALE</span>
+                <input id="part-scale" type="range" min="60" max="160" step="1" value="100" />
+                <output id="scale-value" for="part-scale">100%</output>
+              </label>
+            </div>
+
+            <div class="action-grid">
+              <button type="button" data-action="isolate" data-tip="Dim all other components"><span>ISOLATE</span><i aria-hidden="true">◐</i></button>
+              <button type="button" data-action="focus-part" data-tip="Fly camera to this component"><span>FOCUS</span><i aria-hidden="true">⌖</i></button>
+              <button type="button" data-action="dock-part" data-tip="Float this component in the inspection bay"><span>DOCK</span><i aria-hidden="true">◇</i></button>
+              <button type="button" data-action="toggle-part-visibility"><span>HIDE</span><i aria-hidden="true">◌</i></button>
+              <button type="button" data-action="toggle-part-opacity"><span>GHOST</span><i aria-hidden="true">◍</i></button>
+              <button type="button" data-action="xray"><span>X-RAY</span><i aria-hidden="true">▣</i></button>
+            </div>
+
+            <div class="surface-readout">
+              <div class="block-head"><span class="mono">SURFACE READOUT</span><span class="mono">GPU / LIVE</span></div>
+              <dl class="readout-grid">
+                <div><dt>METALNESS</dt><dd id="readout-metal">—</dd></div>
+                <div><dt>ROUGHNESS</dt><dd id="readout-rough">—</dd></div>
+                <div><dt>VERTICES</dt><dd id="readout-verts">—</dd></div>
+                <div><dt>BOUNDS</dt><dd id="readout-bounds">—</dd></div>
+              </dl>
+              <div class="micro-bar"><i id="metal-bar"></i></div>
+              <div class="micro-bar micro-bar--rough"><i id="rough-bar"></i></div>
+            </div>
+
+            <button class="clear-selection" type="button" data-action="clear-selection">CLEAR SELECTION <span aria-hidden="true">×</span></button>
+          </div>
+        </aside>
+
+        <div class="viewport-tools" aria-label="Display modes">
+          <div class="tool-rail">
+            <button type="button" data-action="auto-rotate" aria-pressed="false" data-tip="Slow orbit (O)">
+              <span class="tool-rail__icon" aria-hidden="true">↻</span>
+              <span class="mono">ORBIT</span>
+            </button>
+            <button type="button" data-action="cinema" aria-pressed="false" data-tip="Cinematic sequence (C)">
+              <span class="tool-rail__icon" aria-hidden="true">▶</span>
+              <span class="mono">CINEMA</span>
+            </button>
+            <button type="button" data-action="xray" aria-pressed="false" data-tip="Ghost external shells (X)">
+              <span class="tool-rail__icon" aria-hidden="true">◍</span>
+              <span class="mono">X-RAY</span>
+            </button>
+            <button type="button" data-action="section" aria-pressed="false" data-tip="Section cut (K)">
+              <span class="tool-rail__icon" aria-hidden="true">⌁</span>
+              <span class="mono">SECTION</span>
+            </button>
+            <button type="button" data-action="wireframe" aria-pressed="false" data-tip="Wireframe (W)">
+              <span class="tool-rail__icon" aria-hidden="true">⌗</span>
+              <span class="mono">WIRE</span>
+            </button>
+            <button type="button" data-action="normals" aria-pressed="false" data-tip="Normal debug (N)">
+              <span class="tool-rail__icon" aria-hidden="true">◈</span>
+              <span class="mono">NORMAL</span>
+            </button>
+            <button type="button" data-action="ids" aria-pressed="false" data-tip="Component ID debug (D)">
+              <span class="tool-rail__icon" aria-hidden="true">#</span>
+              <span class="mono">IDS</span>
+            </button>
+            <button type="button" data-action="screenshot" data-tip="Export PNG (S)">
+              <span class="tool-rail__icon" aria-hidden="true">↓</span>
+              <span class="mono">CAPTURE</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="viewport-datum" aria-hidden="true">
+          <span class="viewport-datum__label mono">A</span>
+          <span class="viewport-datum__line"></span>
+          <span class="viewport-datum__label mono">B</span>
+        </div>
+
+        <div id="callout-layer" class="callout-layer" aria-hidden="true">
+          <svg id="leader-svg" class="leader-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="callouts" class="callouts"></div>
+        </div>
+
+        <div id="drop-zone" class="drop-zone" hidden>
+          <span class="drop-zone__cross" aria-hidden="true"></span>
+          <span class="mono">INSPECTION BAY</span>
+          <b>RELEASE TO DOCK</b>
+          <small class="mono">MAGNETIC HOLD</small>
+        </div>
+
+        <div class="selection-hud" id="selection-hud" hidden>
+          <span class="mono">SELECTED</span>
+          <b id="selection-name">—</b>
+          <span class="mono" id="selection-id">—</span>
+        </div>
+
+        <section class="status-dock" aria-label="Model status and renderer telemetry">
+          <div class="status-main">
+            <span class="status-led" id="status-led" aria-hidden="true"></span>
+            <div>
+              <span class="mono status-label">MODEL STATE</span>
+              <strong id="model-status">ASSEMBLED</strong>
+            </div>
+            <span class="status-progress mono" id="model-progress">000%</span>
+          </div>
+          <div class="status-grid mono">
+            <span>GPU <b id="gpu-renderer">—</b></span>
+            <span>WEBGL <b id="gl-version">—</b></span>
+            <span>FPS <b id="stat-fps">—</b></span>
+            <span>CPU <b id="stat-cpu">—</b></span>
+            <span>GPU FRAME <b id="stat-gpu">—</b></span>
+            <span>DRAW <b id="stat-draw">—</b></span>
+            <span>TRI <b id="stat-tris">—</b></span>
+            <span>VRAM ≈ <b id="stat-vram">—</b></span>
+            <span>RES <b id="stat-res">—</b></span>
+            <span>DPR <b id="stat-dpr">—</b></span>
+          </div>
+          <div class="status-foot mono">
+            <span>PL-01 / MERIDIAN</span>
+            <span id="gpu-vendor">GPU —</span>
+            <span id="gpu-timer-state">GPU TIMER —</span>
+          </div>
+        </section>
+
+        <footer class="transport" aria-label="Explosion timeline and playback">
+          <div class="transport__play">
+            <button type="button" class="reverse-button" data-action="reverse" aria-label="Reverse playback direction" data-tip="Reverse (R)">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12M16 4 7 10l9 6z" /></svg>
+            </button>
+            <button type="button" id="play-button" class="play-button" data-action="play" aria-label="Play explosion sequence" data-tip="Play / pause (Space)">
+              <span id="play-icon" aria-hidden="true">▶</span>
+            </button>
+            <div class="play-copy">
+              <span class="mono">SEQUENCE</span>
+              <b id="play-state">PAUSED</b>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline__head">
+              <span class="mono">EXPLOSION SEQUENCE / PL-01</span>
+              <span class="mono" id="timeline-readout">000 — 100</span>
+            </div>
+            <div
+              class="timeline__track"
+              id="timeline-track"
+              role="slider"
+              tabindex="0"
+              aria-label="Explosion progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="Assembled"
+            >
+              <div class="timeline__ticks" aria-hidden="true"></div>
+              <div class="timeline__fill" id="timeline-fill"></div>
+              <div class="timeline__headmark" id="timeline-head">
+                <i></i>
+              </div>
+            </div>
+            <div class="timeline__labels mono" aria-hidden="true">
+              <span>ASSEMBLED</span>
+              <span>SHELL</span>
+              <span>MODULE</span>
+              <span>OPEN</span>
+            </div>
+          </div>
+
+          <div class="transport__controls">
+            <div class="transport__row">
+              <button type="button" class="text-toggle" id="loop-button" data-action="loop" aria-pressed="true">LOOP</button>
+              <label class="speed-control" for="speed-select">
+                <span class="mono">SPEED</span>
+                <select id="speed-select">
+                  <option value="0.25">0.25×</option>
+                  <option value="0.5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+              <button type="button" class="text-toggle" data-action="section" aria-pressed="false" data-tip="Section cut (K)">SECTION</button>
+            </div>
+            <div class="transport__row transport__row--actions">
+              <div class="mode-switch" role="group" aria-label="Experience mode">
+                <button type="button" data-mode="interactive" aria-pressed="true">INTERACTIVE</button>
+                <button type="button" data-mode="cinema" aria-pressed="false">CINEMA</button>
+              </div>
+              <button type="button" class="sequence-button" data-action="explode"><span>EXPLODE</span><i aria-hidden="true">↗</i></button>
+              <button type="button" class="sequence-button" data-action="assemble"><span>ASSEMBLE</span><i aria-hidden="true">↙</i></button>
+            </div>
+          </div>
+        </footer>
+
+        <div class="disclaimer mono" aria-label="Non-functional disclaimer">
+          <span class="disclaimer__dot" aria-hidden="true"></span>
+          DISPLAY GEOMETRY ONLY · NO FUNCTIONAL MECHANISM
+        </div>
+
+        <button type="button" class="panel-tab panel-tab--left" data-action="toggle-panel" data-panel="left" hidden>
+          <span class="mono">ASSEMBLY</span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="panel-tab panel-tab--right" data-action="toggle-panel" data-panel="right" hidden>
+          <span class="mono">INSPECTOR</span>
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button type="button" class="ui-restore mono" data-action="toggle-hud" aria-label="Restore interface" hidden>
+          SHOW INTERFACE <kbd>H</kbd>
+        </button>
+      </div>
+
+      <div id="loading" class="loading" role="status" aria-live="polite">
+        <div class="loading__grid" aria-hidden="true"></div>
+        <div class="loading__inner">
+          <div class="loading__brand">
+            <span class="loading__mark" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none">
+                <path d="M7 36V8h19l11 11v17h-9V21H16v15z" stroke="currentColor" stroke-width="1" />
+                <circle cx="33.5" cy="33.5" r="3.2" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </span>
+            <div>
+              <p class="mono">PISTOL LAB / DISPLAY SYSTEM</p>
+              <h2>PL—01 <span>MERIDIAN</span></h2>
+            </div>
+          </div>
+          <div class="loading__progress">
+            <div class="loading__bar"><i id="loading-bar"></i></div>
+            <div class="loading__meta mono">
+              <span id="loading-label">INITIALISING</span>
+              <span id="loading-progress">000%</span>
+            </div>
+          </div>
+          <p class="loading__note mono">HARDWARE-ACCELERATED WEBGL2 · PROCEDURAL GEOMETRY · NO EXTERNAL ASSETS</p>
+        </div>
+      </div>
+
+      <div id="fatal" class="fatal" hidden role="alertdialog" aria-modal="true" aria-labelledby="fatal-title">
+        <div class="fatal__inner">
+          <p class="mono">SYSTEM HALT</p>
+          <h2 id="fatal-title">Hardware rendering unavailable</h2>
+          <p id="fatal-message">
+            PISTOL LAB requires a hardware-accelerated WebGL2 context. Software rasterisers are not used as a fallback.
+          </p>
+          <dl class="fatal__details mono">
+            <div><dt>WEBGL</dt><dd id="fatal-gl">—</dd></div>
+            <div><dt>RENDERER</dt><dd id="fatal-renderer">—</dd></div>
+            <div><dt>REASON</dt><dd id="fatal-reason">—</dd></div>
+          </dl>
+          <button type="button" class="fatal__retry" id="fatal-retry">RETRY HARDWARE CHECK</button>
+        </div>
+      </div>
+
+      <div id="context-lost" class="fatal fatal--context" hidden role="alertdialog" aria-modal="true" aria-labelledby="context-title">
+        <div class="fatal__inner">
+          <p class="mono">GPU / CONTEXT LOST</p>
+          <h2 id="context-title">Rendering context suspended</h2>
+          <p>WebGL lost the GPU context. The scene is paused and will rebuild automatically when the context is restored.</p>
+          <p class="mono" id="context-restore-state">AWAITING CONTEXT RESTORE</p>
+          <button type="button" class="fatal__retry" id="context-reload">RELOAD SCENE</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+    </main>
+
+    <dialog id="help-dialog" class="dialog">
+      <div class="dialog__frame">
+        <header class="dialog__head">
+          <div>
+            <p class="mono">PL—01 / OPERATOR MANUAL</p>
+            <h2>Interface &amp; Shortcuts</h2>
+          </div>
+          <button type="button" class="dialog__close" data-action="close-dialog" aria-label="Close help">×</button>
+        </header>
+        <div class="dialog__body">
+          <section class="help-intro">
+            <p>
+              PISTOL LAB is a display-geometry viewer. Orbit the object, explode its assemblies, select a component, or open it for inspection. Every motion is a real 3D transform — nothing is faked with scaling or model swaps.
+            </p>
+            <p class="mono help-intro__note">
+              NON-FUNCTIONAL MODEL. No working mechanism, dimensional specification or assembly procedure is represented.
+            </p>
+          </section>
+          <div class="help-columns">
+            <section>
+              <h3 class="mono">POINTER</h3>
+              <dl class="shortcut-list">
+                <div><dt>Drag</dt><dd>Orbit camera</dd></div>
+                <div><dt>Wheel / pinch</dt><dd>Zoom</dd></div>
+                <div><dt>Right drag / two-finger drag</dt><dd>Pan</dd></div>
+                <div><dt>Hover</dt><dd>Component outline</dd></div>
+                <div><dt>Click</dt><dd>Select component</dd></div>
+                <div><dt>Drag component</dt><dd>Move part / dock in inspection bay</dd></div>
+                <div><dt>Double-click</dt><dd>Focus component</dd></div>
+              </dl>
+            </section>
+            <section>
+              <h3 class="mono">KEYBOARD</h3>
+              <dl class="shortcut-list shortcut-list--keys">
+                <div><dt><kbd>Space</kbd></dt><dd>Play / pause</dd></div>
+                <div><dt><kbd>E</kbd> / <kbd>A</kbd></dt><dd>Explode / assemble</dd></div>
+                <div><dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Camera presets</dd></div>
+                <div><dt><kbd>C</kbd></dt><dd>Cinematic sequence</dd></div>
+                <div><dt><kbd>X</kbd> / <kbd>I</kbd></dt><dd>X-ray / isolate</dd></div>
+                <div><dt><kbd>K</kbd> / <kbd>W</kbd> / <kbd>N</kbd></dt><dd>Section / wireframe / normals</dd></div>
+                <div><dt><kbd>F</kbd> / <kbd>D</kbd></dt><dd>Focus / component IDs</dd></div>
+                <div><dt><kbd>H</kbd></dt><dd>Clean view</dd></div>
+                <div><dt><kbd>S</kbd></dt><dd>Capture PNG</dd></div>
+                <div><dt><kbd>R</kbd></dt><dd>Reverse direction</dd></div>
+                <div><dt><kbd>Esc</kbd></dt><dd>Close / clear selection</dd></div>
+                <div><dt><kbd>?</kbd></dt><dd>This panel</dd></div>
+              </dl>
+            </section>
+          </div>
+          <section class="help-footer">
+            <div>
+              <span class="mono">RENDER PROFILE</span>
+              <p>Standard, High and Cinematic adjust MSAA, shadows, GTAO, depth of field, bloom and render scale. If performance drops, resolution is reduced before post effects.</p>
+            </div>
+            <div>
+              <span class="mono">URL STATE</span>
+              <p><code>?camera=exploded&amp;explosion=0.7&amp;spread=1.3&amp;quality=high&amp;part=slide&amp;autoplay=1&amp;screenshot=1</code></p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="settings-dialog" class="dialog">
+      <div class="dialog__frame">
+        <header class="dialog__head">
+          <div>
+            <p class="mono">SYSTEM / PREFERENCES</p>
+            <h2>Studio Settings</h2>
+          </div>
+          <button type="button" class="dialog__close" data-action="close-dialog" aria-label="Close settings">×</button>
+        </header>
+        <div class="dialog__body settings-body">
+          <section class="settings-section">
+            <h3 class="mono">RENDER PROFILE</h3>
+            <div class="quality-options" role="group" aria-label="Render quality">
+              <button type="button" data-action="quality" data-quality="standard"><b>STANDARD</b><span class="mono">MSAA 2 · GTAO OFF · DOF OFF</span></button>
+              <button type="button" data-action="quality" data-quality="high"><b>HIGH</b><span class="mono">MSAA 4 · GTAO · DOF</span></button>
+              <button type="button" data-action="quality" data-quality="cinematic"><b>CINEMATIC</b><span class="mono">MSAA 4 · GTAO HIGH · DOF · BLOOM</span></button>
+            </div>
+          </section>
+          <section class="settings-section">
+            <h3 class="mono">SURFACE FINISH</h3>
+            <div class="finish-options" role="group" aria-label="Material finish">
+              <button type="button" data-action="finish" data-finish="graphite"><i class="swatch swatch--graphite"></i><span><b>GRAPHITE</b><small>Polymer / satin titanium</small></span></button>
+              <button type="button" data-action="finish" data-finish="titanium"><i class="swatch swatch--titanium"></i><span><b>TITANIUM</b><small>Bead-blasted alloy</small></span></button>
+              <button type="button" data-action="finish" data-finish="midnight"><i class="swatch swatch--midnight"></i><span><b>MIDNIGHT</b><small>Blackened steel / rubber</small></span></button>
+              <button type="button" data-action="finish" data-finish="prototype"><i class="swatch swatch--prototype"></i><span><b>PROTOTYPE</b><small>Unfinished brass / tooling</small></span></button>
+            </div>
+          </section>
+          <section class="settings-section">
+            <h3 class="mono">STUDIO LIGHT</h3>
+            <div class="environment-options" role="group" aria-label="Studio environment">
+              <button type="button" data-action="environment" data-environment="neutral">NEUTRAL</button>
+              <button type="button" data-action="environment" data-environment="hard">HARD LIGHT</button>
+              <button type="button" data-action="environment" data-environment="warm">WARM GALLERY</button>
+              <button type="button" data-action="environment" data-environment="cool">COOL LAB</button>
+            </div>
+          </section>
+          <section class="settings-section settings-section--toggles">
+            <h3 class="mono">DISPLAY</h3>
+            <label class="toggle-row"><span>Adaptive resolution</span><input id="setting-adaptive" type="checkbox" checked /><i aria-hidden="true"></i></label>
+            <label class="toggle-row"><span>Film grain</span><input id="setting-grain" type="checkbox" checked /><i aria-hidden="true"></i></label>
+            <label class="toggle-row"><span>Callout labels</span><input id="setting-callouts" type="checkbox" checked /><i aria-hidden="true"></i></label>
+            <label class="toggle-row"><span>Reduced motion</span><input id="setting-motion" type="checkbox" /><i aria-hidden="true"></i></label>
+            <label class="toggle-row"><span>Slow auto-orbit</span><input id="setting-orbit" type="checkbox" /><i aria-hidden="true"></i></label>
+            <label class="toggle-row"><span>Loop sequence</span><input id="setting-loop" type="checkbox" checked /><i aria-hidden="true"></i></label>
+            <label class="range-row settings-range" for="setting-spread">
+              <span class="mono">EXPLOSION SPREAD</span>
+              <input id="setting-spread" type="range" min="60" max="160" step="1" value="100" />
+              <output id="spread-value" for="setting-spread">100%</output>
+            </label>
+          </section>
+          <section class="settings-section">
+            <h3 class="mono">DISPLAY MODES</h3>
+            <div class="environment-options" role="group" aria-label="Display modes">
+              <button type="button" data-action="xray">X-RAY</button>
+              <button type="button" data-action="section">SECTION</button>
+              <button type="button" data-action="wireframe">WIREFRAME</button>
+              <button type="button" data-action="normals">NORMALS</button>
+              <button type="button" data-action="ids">COMPONENT IDS</button>
+              <button type="button" data-action="screenshot">CAPTURE PNG</button>
+            </div>
+          </section>
+          <section class="settings-section settings-section--gpu">
+            <h3 class="mono">HARDWARE</h3>
+            <dl class="gpu-detail-list">
+              <div><dt>RENDERER</dt><dd id="settings-gpu">—</dd></div>
+              <div><dt>VENDOR</dt><dd id="settings-vendor">—</dd></div>
+              <div><dt>WEBGL</dt><dd id="settings-webgl">—</dd></div>
+              <div><dt>GPU TIMER</dt><dd id="settings-gpu-timer">—</dd></div>
+              <div><dt>EXTENSIONS</dt><dd id="settings-extensions">—</dd></div>
+            </dl>
+            <p class="mono settings-note">No software rasteriser fallback. If hardware acceleration is unavailable, the viewer refuses to start.</p>
+          </section>
+          <section class="settings-section settings-section--actions">
+            <button type="button" data-action="fullscreen" class="secondary-button">TOGGLE FULLSCREEN</button>
+            <button type="button" data-action="reset-settings" class="secondary-button">RESTORE DEFAULTS</button>
+            <button type="button" data-action="clear-local" class="secondary-button">CLEAR LOCAL STATE</button>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

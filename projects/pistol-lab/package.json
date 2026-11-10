@@ -1,0 +1,11 @@
+{
+  "name": "pistol-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PISTOL LAB — Interactive 3D Exploded View of the non-functional PL-01 Meridian display object.",
+  "scripts": {
+    "start": "node serve.mjs",
+    "qa": "node tools/qa.mjs"
+  }
+}

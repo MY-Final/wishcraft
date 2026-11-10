@@ -1,0 +1,209 @@
+{
+  "id": "pistol-lab",
+  "order": 5,
+  "title": "PISTOL LAB",
+  "titleZh": "手枪实验室",
+  "year": "2026",
+  "kind": "INTERACTIVE 3D EXPLODED VIEW",
+  "kindZh": "交互式三维拆解视图",
+  "status": "COMPLETE",
+  "tagline": "十九个零件，一次真正的空间拆解。",
+  "description": "一款非功能性高精度仿真手枪展示模型的交互式三维拆解实验。19 个程序化零件可拆分、组装、选择、拖动、隔离、剖面与 X 光检查；摄影棚级 PBR、ACES、GTAO、景深与电影运镜全部在 WebGL2 GPU 上实时完成。",
+  "meta": [
+    "19 PROCEDURAL COMPONENTS",
+    "GPU WEBGL2 PIPELINE",
+    "THREE.JS + GLSL"
+  ],
+  "preview": "projects/pistol-lab/",
+  "cover": "assets/covers/pistol-lab.jpg",
+  "build": {
+    "mode": "static",
+    "source": "index.html",
+    "files": [
+      {
+        "to": "src/camera.js",
+        "from": "src/camera.js"
+      },
+      {
+        "to": "src/cinema.js",
+        "from": "src/cinema.js"
+      },
+      {
+        "to": "src/interaction.js",
+        "from": "src/interaction.js"
+      },
+      {
+        "to": "src/main.js",
+        "from": "src/main.js"
+      },
+      {
+        "to": "src/timeline.js",
+        "from": "src/timeline.js"
+      },
+      {
+        "to": "src/ui.js",
+        "from": "src/ui.js"
+      },
+      {
+        "to": "src/core/gpu.js",
+        "from": "src/core/gpu.js"
+      },
+      {
+        "to": "src/core/pipeline.js",
+        "from": "src/core/pipeline.js"
+      },
+      {
+        "to": "src/core/state.js",
+        "from": "src/core/state.js"
+      },
+      {
+        "to": "src/core/studio.js",
+        "from": "src/core/studio.js"
+      },
+      {
+        "to": "src/core/utils.js",
+        "from": "src/core/utils.js"
+      },
+      {
+        "to": "src/model/geometry.js",
+        "from": "src/model/geometry.js"
+      },
+      {
+        "to": "src/model/materials.js",
+        "from": "src/model/materials.js"
+      },
+      {
+        "to": "src/model/model.js",
+        "from": "src/model/model.js"
+      },
+      {
+        "to": "src/model/part-builders.js",
+        "from": "src/model/part-builders.js"
+      },
+      {
+        "to": "src/model/part-specs.js",
+        "from": "src/model/part-specs.js"
+      },
+      {
+        "to": "src/ui/callouts.js",
+        "from": "src/ui/callouts.js"
+      },
+      {
+        "to": "src/ui/icons.js",
+        "from": "src/ui/icons.js"
+      },
+      {
+        "to": "src/ui/tree.js",
+        "from": "src/ui/tree.js"
+      },
+      {
+        "to": "styles/app.css",
+        "from": "styles/app.css"
+      },
+      {
+        "to": "vendor/three/LICENSE",
+        "from": "vendor/three/LICENSE"
+      },
+      {
+        "to": "vendor/three/three.core.js",
+        "from": "vendor/three/three.core.js"
+      },
+      {
+        "to": "vendor/three/three.module.js",
+        "from": "vendor/three/three.module.js"
+      },
+      {
+        "to": "vendor/three/addons/controls/OrbitControls.js",
+        "from": "vendor/three/addons/controls/OrbitControls.js"
+      },
+      {
+        "to": "vendor/three/addons/geometries/RoundedBoxGeometry.js",
+        "from": "vendor/three/addons/geometries/RoundedBoxGeometry.js"
+      },
+      {
+        "to": "vendor/three/addons/math/SimplexNoise.js",
+        "from": "vendor/three/addons/math/SimplexNoise.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/BokehPass.js",
+        "from": "vendor/three/addons/postprocessing/BokehPass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/EffectComposer.js",
+        "from": "vendor/three/addons/postprocessing/EffectComposer.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/GTAOPass.js",
+        "from": "vendor/three/addons/postprocessing/GTAOPass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/MaskPass.js",
+        "from": "vendor/three/addons/postprocessing/MaskPass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/OutlinePass.js",
+        "from": "vendor/three/addons/postprocessing/OutlinePass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/Pass.js",
+        "from": "vendor/three/addons/postprocessing/Pass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/RenderPass.js",
+        "from": "vendor/three/addons/postprocessing/RenderPass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/ShaderPass.js",
+        "from": "vendor/three/addons/postprocessing/ShaderPass.js"
+      },
+      {
+        "to": "vendor/three/addons/postprocessing/UnrealBloomPass.js",
+        "from": "vendor/three/addons/postprocessing/UnrealBloomPass.js"
+      },
+      {
+        "to": "vendor/three/addons/shaders/BokehShader.js",
+        "from": "vendor/three/addons/shaders/BokehShader.js"
+      },
+      {
+        "to": "vendor/three/addons/shaders/CopyShader.js",
+        "from": "vendor/three/addons/shaders/CopyShader.js"
+      },
+      {
+        "to": "vendor/three/addons/shaders/GTAOShader.js",
+        "from": "vendor/three/addons/shaders/GTAOShader.js"
+      },
+      {
+        "to": "vendor/three/addons/shaders/LuminosityHighPassShader.js",
+        "from": "vendor/three/addons/shaders/LuminosityHighPassShader.js"
+      },
+      {
+        "to": "vendor/three/addons/shaders/OutputShader.js",
+        "from": "vendor/three/addons/shaders/OutputShader.js"
+      },
+      {
+        "to": "vendor/three/addons/shaders/PoissonDenoiseShader.js",
+        "from": "vendor/three/addons/shaders/PoissonDenoiseShader.js"
+      },
+      {
+        "to": "vendor/three/addons/utils/BufferGeometryUtils.js",
+        "from": "vendor/three/addons/utils/BufferGeometryUtils.js"
+      },
+      {
+        "to": "assets/fonts/ibm-plex-mono-400.woff2",
+        "from": "assets/fonts/ibm-plex-mono-400.woff2"
+      },
+      {
+        "to": "assets/fonts/ibm-plex-mono-500.woff2",
+        "from": "assets/fonts/ibm-plex-mono-500.woff2"
+      },
+      {
+        "to": "assets/fonts/inter-tight-400-600.woff2",
+        "from": "assets/fonts/inter-tight-400-600.woff2"
+      },
+      {
+        "to": "assets/fonts/noto-sans-sc-subset.woff2",
+        "from": "assets/fonts/noto-sans-sc-subset.woff2"
+      }
+    ]
+  }
+}

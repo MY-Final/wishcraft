@@ -1,0 +1,3921 @@
+{
+  "generatedAt": "2026-11-09T11:45:48.918Z",
+  "baseUrl": "http://127.0.0.1:5187/",
+  "harness": {
+    "node": "v25.2.1",
+    "platform": "win32 10.0.22621",
+    "playwright": "1.64.1",
+    "chrome": "156.0.8078.81",
+    "headless": true,
+    "source": "tools/qa.mjs",
+    "serverMode": "existing"
+  },
+  "environment": {
+    "gpu": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxSamples": 8,
+      "timer": true,
+      "floatBuffers": true,
+      "floatBlend": true,
+      "hardware": true
+    },
+    "metrics": {
+      "fps": 52.61180007515973,
+      "averageFps": 52.61180007515973,
+      "cpuMs": 91.94703191771546,
+      "gpuMs": 12.859426,
+      "gpuTimer": true,
+      "drawCalls": 169,
+      "triangles": 139834,
+      "geometries": 98,
+      "textures": 18,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "renderScale": 1,
+      "vram": 66314880,
+      "quality": "standard",
+      "effective": {
+        "gtao": false,
+        "dof": false,
+        "bloom": true
+      },
+      "msaa": 2
+    },
+    "canvas": {
+      "width": 1440,
+      "height": 900,
+      "cssWidth": 1440,
+      "cssHeight": 900
+    },
+    "webgl2": true,
+    "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "glRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "timerExtension": true,
+    "apiSurface": {
+      "ready": true,
+      "version": "1.0.0",
+      "hasApp": true,
+      "hasState": true,
+      "hasModel": true,
+      "hasTimeline": true,
+      "parts": [
+        "slide",
+        "opticPlate",
+        "barrelShroud",
+        "frontSight",
+        "rearSight",
+        "ejectionPort",
+        "gripShell",
+        "gripPanelL",
+        "gripPanelR",
+        "gripBase",
+        "triggerGuard",
+        "trigger",
+        "accessoryRail",
+        "slideStop",
+        "takedownPin",
+        "fasteners",
+        "frameChassis",
+        "harmonicCore",
+        "sensorStack"
+      ],
+      "methods": [
+        "getGPUInfo",
+        "getMetrics",
+        "selectPart",
+        "clearSelection",
+        "setCamera",
+        "setExplosion",
+        "setQuality",
+        "setXray",
+        "capture",
+        "loseContext",
+        "restoreContext"
+      ]
+    },
+    "resourceEntries": [
+      "http://127.0.0.1:5187/assets/fonts/inter-tight-400-600.woff2",
+      "http://127.0.0.1:5187/styles/app.css",
+      "http://127.0.0.1:5187/assets/fonts/ibm-plex-mono-400.woff2",
+      "http://127.0.0.1:5187/src/main.js",
+      "http://127.0.0.1:5187/src/core/state.js",
+      "http://127.0.0.1:5187/src/core/gpu.js",
+      "http://127.0.0.1:5187/src/core/pipeline.js",
+      "http://127.0.0.1:5187/src/core/studio.js",
+      "http://127.0.0.1:5187/vendor/three/three.module.js",
+      "http://127.0.0.1:5187/src/model/model.js",
+      "http://127.0.0.1:5187/src/camera.js",
+      "http://127.0.0.1:5187/src/timeline.js",
+      "http://127.0.0.1:5187/src/cinema.js",
+      "http://127.0.0.1:5187/src/interaction.js",
+      "http://127.0.0.1:5187/src/ui.js",
+      "http://127.0.0.1:5187/src/core/utils.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/EffectComposer.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/RenderPass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/ShaderPass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/UnrealBloomPass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/BokehPass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/GTAOPass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/OutlinePass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/controls/OrbitControls.js",
+      "http://127.0.0.1:5187/src/model/part-specs.js",
+      "http://127.0.0.1:5187/src/model/part-builders.js",
+      "http://127.0.0.1:5187/src/model/geometry.js",
+      "http://127.0.0.1:5187/src/model/materials.js",
+      "http://127.0.0.1:5187/vendor/three/three.core.js",
+      "http://127.0.0.1:5187/src/ui/callouts.js",
+      "http://127.0.0.1:5187/src/ui/tree.js",
+      "http://127.0.0.1:5187/vendor/three/addons/shaders/CopyShader.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/MaskPass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/shaders/LuminosityHighPassShader.js",
+      "http://127.0.0.1:5187/vendor/three/addons/postprocessing/Pass.js",
+      "http://127.0.0.1:5187/vendor/three/addons/shaders/BokehShader.js",
+      "http://127.0.0.1:5187/vendor/three/addons/shaders/GTAOShader.js",
+      "http://127.0.0.1:5187/vendor/three/addons/shaders/PoissonDenoiseShader.js",
+      "http://127.0.0.1:5187/vendor/three/addons/math/SimplexNoise.js",
+      "http://127.0.0.1:5187/vendor/three/addons/geometries/RoundedBoxGeometry.js",
+      "http://127.0.0.1:5187/src/ui/icons.js",
+      "http://127.0.0.1:5187/assets/fonts/ibm-plex-mono-500.woff2",
+      "http://127.0.0.1:5187/assets/fonts/noto-sans-sc-subset.woff2"
+    ],
+    "resourcesByKind": {
+      "fonts": [
+        "http://127.0.0.1:5187/assets/fonts/inter-tight-400-600.woff2",
+        "http://127.0.0.1:5187/assets/fonts/ibm-plex-mono-400.woff2",
+        "http://127.0.0.1:5187/assets/fonts/ibm-plex-mono-500.woff2",
+        "http://127.0.0.1:5187/assets/fonts/noto-sans-sc-subset.woff2"
+      ],
+      "styles": [
+        "http://127.0.0.1:5187/styles/app.css"
+      ],
+      "vendor": [
+        "http://127.0.0.1:5187/vendor/three/three.module.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/EffectComposer.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/RenderPass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/ShaderPass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/UnrealBloomPass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/BokehPass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/GTAOPass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/OutlinePass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/controls/OrbitControls.js",
+        "http://127.0.0.1:5187/vendor/three/three.core.js",
+        "http://127.0.0.1:5187/vendor/three/addons/shaders/CopyShader.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/MaskPass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/shaders/LuminosityHighPassShader.js",
+        "http://127.0.0.1:5187/vendor/three/addons/postprocessing/Pass.js",
+        "http://127.0.0.1:5187/vendor/three/addons/shaders/BokehShader.js",
+        "http://127.0.0.1:5187/vendor/three/addons/shaders/GTAOShader.js",
+        "http://127.0.0.1:5187/vendor/three/addons/shaders/PoissonDenoiseShader.js",
+        "http://127.0.0.1:5187/vendor/three/addons/math/SimplexNoise.js",
+        "http://127.0.0.1:5187/vendor/three/addons/geometries/RoundedBoxGeometry.js"
+      ],
+      "source": [
+        "http://127.0.0.1:5187/src/main.js",
+        "http://127.0.0.1:5187/src/core/state.js",
+        "http://127.0.0.1:5187/src/core/gpu.js",
+        "http://127.0.0.1:5187/src/core/pipeline.js",
+        "http://127.0.0.1:5187/src/core/studio.js",
+        "http://127.0.0.1:5187/src/model/model.js",
+        "http://127.0.0.1:5187/src/camera.js",
+        "http://127.0.0.1:5187/src/timeline.js",
+        "http://127.0.0.1:5187/src/cinema.js",
+        "http://127.0.0.1:5187/src/interaction.js",
+        "http://127.0.0.1:5187/src/ui.js",
+        "http://127.0.0.1:5187/src/core/utils.js",
+        "http://127.0.0.1:5187/src/model/part-specs.js",
+        "http://127.0.0.1:5187/src/model/part-builders.js",
+        "http://127.0.0.1:5187/src/model/geometry.js",
+        "http://127.0.0.1:5187/src/model/materials.js",
+        "http://127.0.0.1:5187/src/ui/callouts.js",
+        "http://127.0.0.1:5187/src/ui/tree.js",
+        "http://127.0.0.1:5187/src/ui/icons.js"
+      ]
+    },
+    "fontFaces": [
+      {
+        "family": "Inter Tight",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans SC",
+        "status": "loaded"
+      }
+    ],
+    "checkedFonts": {
+      "interTight": true,
+      "interTightBody": true,
+      "plexMono": true,
+      "notoSansSc": true
+    },
+    "fontFamilies": {
+      "brand": "\"Inter Tight\", \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"IBM Plex Mono\", \"Noto Sans SC\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "chinese": "\"Inter Tight\", \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+      "body": "\"Inter Tight\", \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "readyState": "complete",
+    "htmlDataset": {
+      "ready": "true",
+      "quality": "standard",
+      "panels": "open",
+      "panelLeft": "open",
+      "panelRight": "open",
+      "hud": "visible",
+      "mode": "interactive",
+      "selection": "none",
+      "cinema": "false",
+      "playing": "false",
+      "api": "ready",
+      "performance": "mid"
+    },
+    "partCount": 19,
+    "treeItemCount": 19,
+    "groupCount": 3,
+    "externalRequests": [],
+    "nonLocalUrls": [],
+    "hasViewportMeta": true,
+    "title": "PISTOL LAB — PL-01 Meridian · Interactive 3D Exploded View",
+    "description": "PISTOL LAB is an interactive 3D exploded-view study of PL-01 Meridian, a non-functional precision display object. Inspect, isolate and reassemble nineteen procedurally modelled components in a real-time WebGL2 studio.",
+    "servedIndex": {
+      "status": 200,
+      "servedHash": "9144a8d7206c52fbed97738280e9b085268e88a24513bef6e0d63c528ec342aa",
+      "diskHash": "9144a8d7206c52fbed97738280e9b085268e88a24513bef6e0d63c528ec342aa",
+      "matchesDisk": true
+    },
+    "harness": {
+      "node": "v25.2.1",
+      "platform": "win32 10.0.22621",
+      "playwright": "1.64.1",
+      "chrome": "156.0.8078.81",
+      "headless": true,
+      "source": "tools/qa.mjs",
+      "serverMode": "existing"
+    },
+    "serverMode": "existing",
+    "baseUrl": "http://127.0.0.1:5187/"
+  },
+  "summary": {
+    "PASS": 68,
+    "FAIL": 0,
+    "WARN": 2,
+    "INFO": 0,
+    "total": 70
+  },
+  "tests": [
+    {
+      "section": "environment",
+      "id": "boot-health",
+      "title": "Boots to ready state with no console/page errors, failed requests or 404s",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "responses": 44,
+        "consoleWarnings": 0,
+        "readyState": "complete",
+        "title": "PISTOL LAB — PL-01 Meridian · Interactive 3D Exploded View",
+        "servedIndex": {
+          "status": 200,
+          "servedHash": "9144a8d7206c52fbed97738280e9b085268e88a24513bef6e0d63c528ec342aa",
+          "diskHash": "9144a8d7206c52fbed97738280e9b085268e88a24513bef6e0d63c528ec342aa",
+          "matchesDisk": true
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "environment",
+      "id": "hardware-gpu",
+      "title": "Hardware GPU / WebGL2 renderer reported by the page (not software)",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxTextureSize": 16384,
+        "maxSamples": 8,
+        "timer": true,
+        "floatBuffers": true,
+        "floatBlend": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "environment",
+      "id": "assets-local",
+      "title": "All assets are local and load with HTTP 200",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "fonts": 4,
+        "styles": 1,
+        "vendorModules": 19,
+        "sourceModules": 19,
+        "external": 0,
+        "servedIndexMatchesDisk": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "environment",
+      "id": "fonts",
+      "title": "Self-hosted font families load and are applied",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "fontFaces": [
+          {
+            "family": "Inter Tight",
+            "status": "loaded"
+          },
+          {
+            "family": "IBM Plex Mono",
+            "status": "loaded"
+          },
+          {
+            "family": "IBM Plex Mono",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans SC",
+            "status": "loaded"
+          }
+        ],
+        "checkedFonts": {
+          "interTight": true,
+          "interTightBody": true,
+          "plexMono": true,
+          "notoSansSc": true
+        },
+        "fontFamilies": {
+          "brand": "\"Inter Tight\", \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+          "mono": "\"IBM Plex Mono\", \"Noto Sans SC\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "chinese": "\"Inter Tight\", \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+          "body": "\"Inter Tight\", \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-camera-side",
+      "title": "?camera=side applies the SIDE preset",
+      "status": "PASS",
+      "durationMs": 5,
+      "detail": {
+        "state": {
+          "camera": "side"
+        },
+        "camera": {
+          "x": 0.05000000000000003,
+          "y": 0.9500000000000008,
+          "z": 7.500000000000004,
+          "label": "SIDE",
+          "controlsEnabled": true,
+          "quality": "standard"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-camera-exploded",
+      "title": "?camera=exploded&explosion=1 fully explodes and frames the model",
+      "status": "PASS",
+      "durationMs": 7,
+      "detail": {
+        "state": {
+          "camera": "exploded",
+          "explosion": 1
+        },
+        "detail": {
+          "progress": 1,
+          "slideOffset": {
+            "x": 0.04000000000000001,
+            "y": 1.04,
+            "z": 0.02
+          },
+          "label": "EXPLODED",
+          "modelStatus": "EXPLODED",
+          "calloutCount": 8,
+          "guidesVisible": true
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-quality-standard",
+      "title": "?quality=standard selects the STANDARD render profile",
+      "status": "PASS",
+      "durationMs": 7,
+      "detail": {
+        "quality": "standard",
+        "label": "STANDARD",
+        "htmlQuality": "standard",
+        "pipelineQuality": "standard",
+        "profile": {
+          "msaa": 2,
+          "gtao": false,
+          "dof": false
+        },
+        "urlQuality": "standard",
+        "metrics": {
+          "fps": 59.976009596161525,
+          "averageFps": 56.356555061945976,
+          "cpuMs": 3.032612181736579,
+          "gpuMs": 13.864322,
+          "gpuTimer": true,
+          "drawCalls": 169,
+          "triangles": 139834,
+          "geometries": 98,
+          "textures": 18,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "renderScale": 1,
+          "vram": 66314880,
+          "quality": "standard",
+          "effective": {
+            "gtao": false,
+            "dof": false,
+            "bloom": true
+          },
+          "msaa": 2
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-part-slide",
+      "title": "?part=slide preselects the Slide Shell in the inspector",
+      "status": "PASS",
+      "durationMs": 8,
+      "detail": {
+        "selectedId": "slide",
+        "partName": "Slide Shell",
+        "partId": "PL01-SLD",
+        "detailHidden": false,
+        "emptyHidden": true,
+        "hudHidden": false,
+        "treeSelected": "true",
+        "camera": "hero",
+        "outlineIds": [
+          "slide"
+        ]
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-autoplay",
+      "title": "?autoplay=1 starts the explosion sequence automatically",
+      "status": "PASS",
+      "durationMs": 937,
+      "detail": {
+        "playing": true,
+        "direction": 1,
+        "timelinePlaying": true,
+        "progress": 0.18666666666666668,
+        "playState": "PLAYING",
+        "playIcon": "❚❚",
+        "htmlPlaying": "true"
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-panels-0",
+      "title": "?panels=0 closes both rails and exposes panel tabs",
+      "status": "PASS",
+      "durationMs": 33,
+      "detail": {
+        "panels": {
+          "left": false,
+          "right": false
+        },
+        "htmlLeft": "closed",
+        "htmlRight": "closed",
+        "tabLeftHidden": false,
+        "tabRightHidden": false,
+        "leftRectWidth": 280,
+        "rightRectWidth": 312
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-ui-0",
+      "title": "?ui=0 hides the HUD and shows the interface restore control",
+      "status": "PASS",
+      "durationMs": 14,
+      "detail": {
+        "hudHidden": true,
+        "htmlHud": "hidden",
+        "restoreHidden": false,
+        "restoreText": "SHOW INTERFACE H",
+        "hudVisibility": "visible"
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-screenshot-1",
+      "title": "?screenshot=1 hides the loading overlay immediately and pauses playback",
+      "status": "PASS",
+      "durationMs": 4,
+      "detail": {
+        "screenshotMode": true,
+        "playing": false,
+        "loadingHidden": true,
+        "ready": true,
+        "quality": "standard"
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-section-xray",
+      "title": "?section=1&xray=1 enables the section cut and x-ray shell",
+      "status": "PASS",
+      "durationMs": 891,
+      "detail": {
+        "section": true,
+        "xray": true,
+        "sectionPressed": "true",
+        "xrayPressed": "true",
+        "sectionActive": true,
+        "studioSectionVisible": true,
+        "clippingPlanes": 1,
+        "shellOpacity": 0.2,
+        "xrayActiveClass": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "url-params",
+      "id": "url-spread",
+      "title": "?spread=1.4 scales the explosion offsets and guide-rail endpoints",
+      "status": "PASS",
+      "durationMs": 5,
+      "detail": {
+        "spread": 1.4,
+        "modelSpread": 1.4,
+        "urlSpread": 1.4,
+        "progress": 1,
+        "offset": {
+          "x": 0.055999999999999994,
+          "y": 1.456,
+          "z": 0.027999999999999997
+        },
+        "offsetLength": 1.4573455321233877,
+        "guideLength": 1.4573455321233877,
+        "guideEndpoint": {
+          "x": 0.08352238684892654,
+          "y": 2.122499942779541,
+          "z": 0.02800000086426735
+        },
+        "guideTo": {
+          "x": 0.08352238512039184,
+          "y": 2.1224999866485597,
+          "z": 0.027999999999999997
+        },
+        "guidesVisible": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "view-menu-camera",
+      "title": "VIEW menu selects a camera preset",
+      "status": "PASS",
+      "durationMs": 1713,
+      "detail": {
+        "camera": "side",
+        "label": "SIDE",
+        "popoverHidden": true,
+        "position": {
+          "x": 0.05000000000000002,
+          "y": 0.9500000000000006,
+          "z": 7.500000000000002
+        },
+        "metrics": {
+          "fps": 60,
+          "averageFps": 60.01316209564175,
+          "cpuMs": 1.1217972804091896,
+          "gpuMs": 10.512915,
+          "gpuTimer": true,
+          "drawCalls": 169,
+          "triangles": 139834,
+          "geometries": 98,
+          "textures": 18,
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "renderScale": 1,
+          "vram": 66314880,
+          "quality": "standard",
+          "effective": {
+            "gtao": false,
+            "dof": false,
+            "bloom": true
+          },
+          "msaa": 2
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "explode-button",
+      "title": "EXPLODE button animates to full explosion",
+      "status": "PASS",
+      "durationMs": 2712,
+      "detail": {
+        "progress": 1,
+        "explosion": 1,
+        "status": "EXPLODED",
+        "progressText": "100%",
+        "openPressed": "true",
+        "callouts": 6,
+        "guidesVisible": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "assemble-button",
+      "title": "ASSEMBLE button returns to the assembled state",
+      "status": "PASS",
+      "durationMs": 2407,
+      "detail": {
+        "progress": 0,
+        "explosion": 0,
+        "status": "ASSEMBLED",
+        "assembledPressed": "true",
+        "guidesVisible": false
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "timeline-scrub",
+      "title": "Timeline scrub to ~0.5 updates progress and geometry",
+      "status": "PASS",
+      "durationMs": 55,
+      "detail": {
+        "progress": 0.5,
+        "explosion": 0.5,
+        "ariaNow": "50",
+        "ariaText": "Shell layer opening",
+        "readout": "050 / 100",
+        "modelProgress": "050%",
+        "slideOffsetY": 1.0355029585798816,
+        "playing": false
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "tree-selection",
+      "title": "Tree selection populates the inspector and focuses the camera",
+      "status": "PASS",
+      "durationMs": 1249,
+      "detail": {
+        "selectedId": "gripShell",
+        "name": "Grip Shell",
+        "partId": "PL01-GRP",
+        "group": "LOWER ASSEMBLY",
+        "detailHidden": false,
+        "emptyHidden": true,
+        "hudHidden": false,
+        "hudName": "Grip Shell",
+        "treeSelected": "true",
+        "camera": "inspection",
+        "outlineIds": [
+          "gripShell"
+        ],
+        "descLength": 232,
+        "readoutMetal": "0.12",
+        "readoutRough": "0.50",
+        "partTris": "15,660"
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "isolate",
+      "title": "ISOLATE dims all other components",
+      "status": "PASS",
+      "durationMs": 1143,
+      "detail": {
+        "isolated": true,
+        "pressed": "true",
+        "selectedOpacity": 1,
+        "otherOpacity": 0.12,
+        "otherDimmedClass": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "hide-show",
+      "title": "HIDE/SHOW toggles component visibility",
+      "status": "PASS",
+      "durationMs": 233,
+      "detail": {
+        "hidden": {
+          "hidden": true,
+          "pivotVisible": false,
+          "flag": "HIDDEN",
+          "button": "SHOW",
+          "eyePressed": "false"
+        },
+        "shown": {
+          "hidden": false,
+          "pivotVisible": true,
+          "flag": "VISIBLE",
+          "button": "HIDE"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "ghost",
+      "title": "GHOST/RESTORE adjusts selected component opacity",
+      "status": "PASS",
+      "durationMs": 208,
+      "detail": {
+        "ghosted": {
+          "ghosted": true,
+          "opacity": 0.35,
+          "label": "RESTORE",
+          "slider": "100"
+        },
+        "restored": {
+          "ghosted": false,
+          "opacity": 1,
+          "label": "GHOST"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "rotate-reset",
+      "title": "Rotate + RESET restores component orientation",
+      "status": "PASS",
+      "durationMs": 202,
+      "detail": {
+        "before": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "rotated": {
+          "quaternion": {
+            "x": 0.19509032201612825,
+            "y": 0,
+            "z": 0,
+            "w": 0.9807852804032304
+          },
+          "matrix": [
+            0.19509032201612825,
+            0,
+            0,
+            0.9807852804032304
+          ]
+        },
+        "reset": {
+          "quaternion": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": 1,
+          "opacity": 1
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "detail-sliders",
+      "title": "DETAIL SCALE and OPACITY sliders drive the selected part",
+      "status": "PASS",
+      "durationMs": 144,
+      "detail": {
+        "detail": {
+          "scale": 1.4,
+          "opacity": 0.55,
+          "scaleText": "140%",
+          "opacityText": "55%",
+          "contentScale": 1.4
+        },
+        "reset": {
+          "scale": 1,
+          "opacity": 1
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "dock-visibility",
+      "title": "DOCK puts the selected part fully inside the inspection bay (not cropped)",
+      "status": "PASS",
+      "durationMs": 1745,
+      "detail": {
+        "projected": {
+          "left": 531.5062045733354,
+          "right": 932.2452993678254,
+          "top": 363.974852836963,
+          "bottom": 550.0552087693615,
+          "width": 400.73909479449003,
+          "height": 186.08035593239845
+        },
+        "bay": {
+          "left": 300,
+          "right": 1108,
+          "top": 68,
+          "bottom": 776
+        },
+        "widthFraction": 0.496,
+        "heightFraction": 0.263,
+        "cornersOffscreen": 0
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "xray-rail",
+      "title": "X-RAY rail toggles ghost shells",
+      "status": "PASS",
+      "durationMs": 229,
+      "detail": {
+        "xray": true,
+        "pressed": "true",
+        "active": true,
+        "shellOpacity": 0.2,
+        "coreOpacity": 1
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "section-rail",
+      "title": "SECTION rail enables a real clipping plane",
+      "status": "PASS",
+      "durationMs": 1370,
+      "detail": {
+        "section": true,
+        "pressed": "true",
+        "sectionActive": true,
+        "sectionPlaneVisible": true,
+        "clippingPlanes": 1,
+        "planeNormal": [
+          0,
+          0,
+          -1
+        ],
+        "planeConstant": 0.06
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "wireframe-rail",
+      "title": "WIREFRAME rail switches materials to wireframe",
+      "status": "PASS",
+      "durationMs": 185,
+      "detail": {
+        "wireframe": true,
+        "pressed": "true",
+        "materialsWireframe": [
+          true,
+          true,
+          true
+        ]
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "normals-rail",
+      "title": "NORMAL rail swaps in the normal-debug material",
+      "status": "PASS",
+      "durationMs": 215,
+      "detail": {
+        "normals": true,
+        "pressed": "true",
+        "normalMode": true,
+        "normalMaterials": 4
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "ids-rail",
+      "title": "IDS rail shows component code callouts",
+      "status": "PASS",
+      "durationMs": 981,
+      "detail": {
+        "ids": true,
+        "pressed": "true",
+        "callouts": 16,
+        "debugCallouts": 16,
+        "sampleCode": "BRL"
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "quality-switch",
+      "title": "Quality popover switches HIGH and back to STANDARD",
+      "status": "PASS",
+      "durationMs": 4113,
+      "detail": {
+        "high": {
+          "quality": "high",
+          "label": "HIGH",
+          "html": "high",
+          "msaa": 4,
+          "gtao": true,
+          "dof": true,
+          "metrics": {
+            "fps": 30.010003334444672,
+            "averageFps": 44.133083060314924,
+            "cpuMs": 6.260564788200142,
+            "gpuMs": 40.632083,
+            "gpuTimer": true,
+            "drawCalls": 465,
+            "triangles": 414567,
+            "geometries": 107,
+            "textures": 25,
+            "width": 1296,
+            "height": 810,
+            "dpr": 0.9,
+            "renderScale": 0.9,
+            "vram": 75490560,
+            "quality": "high",
+            "effective": {
+              "gtao": true,
+              "dof": true,
+              "bloom": true
+            },
+            "msaa": 4
+          }
+        },
+        "standard": {
+          "quality": "standard",
+          "msaa": 2
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "settings-finish",
+      "title": "Settings dialog switches surface finish",
+      "status": "PASS",
+      "durationMs": 1259,
+      "detail": {
+        "gpuText": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "titanium": {
+          "finish": "titanium",
+          "modelFinish": "titanium",
+          "pressed": [
+            "true"
+          ],
+          "dialogOpen": true
+        },
+        "graphite": {
+          "finish": "graphite",
+          "modelFinish": "graphite",
+          "pressed": [
+            "true"
+          ]
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "settings-environment",
+      "title": "Settings dialog switches studio environment",
+      "status": "PASS",
+      "durationMs": 1618,
+      "detail": {
+        "warm": {
+          "environment": "warm",
+          "studioEnvironment": "warm",
+          "exposure": 1.08,
+          "pressed": [
+            "true"
+          ]
+        },
+        "neutral": {
+          "environment": "neutral",
+          "studioEnvironment": "neutral"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "settings-display-modes",
+      "title": "Settings DISPLAY MODES toggle x-ray/section/wireframe/normals/ids and CAPTURE PNG",
+      "status": "PASS",
+      "durationMs": 4632,
+      "detail": {
+        "modes": {
+          "xray": {
+            "on": {
+              "state": true,
+              "pressed": "true",
+              "label": "X-RAY"
+            },
+            "off": {
+              "state": false,
+              "pressed": "false"
+            }
+          },
+          "section": {
+            "on": {
+              "state": true,
+              "pressed": "true",
+              "label": "SECTION"
+            },
+            "off": {
+              "state": false,
+              "pressed": "false"
+            }
+          },
+          "wireframe": {
+            "on": {
+              "state": true,
+              "pressed": "true",
+              "label": "WIREFRAME"
+            },
+            "off": {
+              "state": false,
+              "pressed": "false"
+            }
+          },
+          "normals": {
+            "on": {
+              "state": true,
+              "pressed": "true",
+              "label": "NORMALS"
+            },
+            "off": {
+              "state": false,
+              "pressed": "false"
+            }
+          },
+          "ids": {
+            "on": {
+              "state": true,
+              "pressed": "true",
+              "label": "COMPONENT IDS"
+            },
+            "off": {
+              "state": false,
+              "pressed": "false"
+            }
+          }
+        },
+        "capture": {
+          "suggested": "pistol-lab-pl01-2026-11-09T11-44-24.png",
+          "bytes": 1396958,
+          "width": 1353,
+          "height": 846
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "settings-loop",
+      "title": "Settings LOOP SEQUENCE checkbox syncs with the transport loop state",
+      "status": "PASS",
+      "durationMs": 1150,
+      "detail": {
+        "before": {
+          "loop": true,
+          "timelineLoop": true,
+          "checked": true,
+          "transportPressed": "true"
+        },
+        "off": {
+          "loop": false,
+          "timelineLoop": false,
+          "checked": false,
+          "transportPressed": "false"
+        },
+        "on": {
+          "loop": true,
+          "timelineLoop": true,
+          "checked": true,
+          "transportPressed": "true"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "settings-fullscreen",
+      "title": "Settings TOGGLE FULLSCREEN engages fullscreen (or refuses gracefully in headless)",
+      "status": "PASS",
+      "durationMs": 1963,
+      "detail": {
+        "requested": true,
+        "after": {
+          "fullscreen": true,
+          "htmlFullscreen": "true",
+          "toast": "PNG captured at render resolution."
+        },
+        "exited": {
+          "fullscreen": false
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "settings-spread",
+      "title": "EXPLOSION SPREAD slider scales part separation and guide endpoints, and persists to state",
+      "status": "PASS",
+      "durationMs": 1010,
+      "detail": {
+        "baseline": {
+          "spread": 1,
+          "modelSpread": 1,
+          "offsetLength": 1.0409610943738483,
+          "offsetY": 1.04,
+          "guideLength": 1.0409610943738483,
+          "guideEndpoint": {
+            "x": 0.06752238422632217,
+            "y": 1.7064999341964722,
+            "z": 0.019999999552965164
+          },
+          "guideTo": {
+            "x": 0.06752238512039185,
+            "y": 1.7064999866485597,
+            "z": 0.02
+          },
+          "guidesVisible": true,
+          "progress": 1
+        },
+        "sliderInfo": {
+          "min": "60",
+          "max": "160",
+          "step": "1",
+          "value": "100"
+        },
+        "ui": {
+          "sliderValue": "140",
+          "label": "140%",
+          "stateSpread": 1.4,
+          "modelSpread": 1.4,
+          "apiSetSpread": true
+        },
+        "widened": {
+          "spread": 1.4,
+          "modelSpread": 1.4,
+          "offsetLength": 1.4573455321233877,
+          "offsetY": 1.456,
+          "guideLength": 1.4573455321233877,
+          "guideEndpoint": {
+            "x": 0.08352238684892654,
+            "y": 2.122499942779541,
+            "z": 0.02800000086426735
+          },
+          "guideTo": {
+            "x": 0.08352238512039184,
+            "y": 2.1224999866485597,
+            "z": 0.027999999999999997
+          },
+          "guidesVisible": true,
+          "progress": 1
+        },
+        "offsetRatio": 1.4,
+        "guideRatio": 1.4,
+        "apiSync": {
+          "sliderValue": "120",
+          "label": "120%",
+          "stateSpread": 1.2,
+          "modelSpread": 1.2
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "help-dialog",
+      "title": "Help dialog opens with the shortcut manual and closes",
+      "status": "PASS",
+      "durationMs": 510,
+      "detail": {
+        "title": "Interface & Shortcuts",
+        "shortcuts": 19
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "search-filter",
+      "title": "Search filters the component tree",
+      "status": "PASS",
+      "durationMs": 867,
+      "detail": {
+        "filtered": {
+          "visible": [
+            "slide",
+            "slideStop"
+          ],
+          "total": 19,
+          "status": "02 MATCHES / PL-01",
+          "statusHidden": false
+        },
+        "cleared": {
+          "visible": 19,
+          "statusHidden": true
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "panel-collapse",
+      "title": "Left and right rails collapse and restore",
+      "status": "PASS",
+      "durationMs": 429,
+      "detail": {
+        "leftClosed": {
+          "panels": {
+            "left": false,
+            "right": true
+          },
+          "html": "closed",
+          "tabHidden": false,
+          "ariaExpanded": "false"
+        },
+        "leftOpen": {
+          "panels": {
+            "left": true,
+            "right": true
+          },
+          "html": "open"
+        },
+        "rightClosed": {
+          "panels": {
+            "left": true,
+            "right": false
+          },
+          "html": "closed",
+          "tabHidden": false
+        },
+        "rightOpen": {
+          "panels": {
+            "left": true,
+            "right": true
+          }
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "hud-keyboard-h",
+      "title": "H hides the HUD and restores it",
+      "status": "PASS",
+      "durationMs": 83,
+      "detail": {
+        "hidden": {
+          "hudHidden": true,
+          "html": "hidden",
+          "restoreHidden": false
+        },
+        "restored": {
+          "hudHidden": false,
+          "html": "visible",
+          "restoreHidden": true
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "keyboard-space",
+      "title": "Space toggles explosion playback",
+      "status": "PASS",
+      "durationMs": 532,
+      "detail": {
+        "playing": {
+          "playing": true,
+          "timelinePlaying": true,
+          "icon": "❚❚",
+          "playState": "PLAYING"
+        },
+        "paused": {
+          "playing": false,
+          "icon": "▶",
+          "playState": "PAUSED"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "keyboard-e-a",
+      "title": "E explodes and A assembles",
+      "status": "PASS",
+      "durationMs": 552,
+      "detail": {
+        "exploding": {
+          "tweenTo": 1,
+          "progress": 0.004307562500000001
+        },
+        "assembling": {
+          "tweenTo": 0,
+          "progress": 0.004280758493729255
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "keyboard-cameras",
+      "title": "Keys 1–6 select all six camera presets",
+      "status": "PASS",
+      "durationMs": 2302,
+      "detail": {
+        "observed": [
+          {
+            "camera": "hero",
+            "label": "HERO"
+          },
+          {
+            "camera": "side",
+            "label": "SIDE"
+          },
+          {
+            "camera": "top",
+            "label": "TOP"
+          },
+          {
+            "camera": "front",
+            "label": "FRONT"
+          },
+          {
+            "camera": "exploded",
+            "label": "EXPLODED"
+          },
+          {
+            "camera": "inspection",
+            "label": "INSPECTION"
+          }
+        ],
+        "expected": [
+          "hero",
+          "side",
+          "top",
+          "front",
+          "exploded",
+          "inspection"
+        ]
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "keyboard-toggles",
+      "title": "Keys X/I/K/W/N/D toggle display modes",
+      "status": "PASS",
+      "durationMs": 602,
+      "detail": {
+        "xrayOn": true,
+        "xrayOff": false,
+        "isolateOn": true,
+        "isolateOff": false,
+        "sectionOn": true,
+        "wireframeOn": true,
+        "normalsOn": true,
+        "idsOn": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "keyboard-focus",
+      "title": "F focuses the selected component",
+      "status": "PASS",
+      "durationMs": 1185,
+      "detail": {
+        "camera": "inspection",
+        "label": "INSPECTION",
+        "selectedId": "gripShell",
+        "controlsTarget": {
+          "x": -0.36000380516052244,
+          "y": -0.1838426721096038,
+          "z": 0
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "keyboard-cinema",
+      "title": "C starts and stops the cinematic sequence",
+      "status": "PASS",
+      "durationMs": 1643,
+      "detail": {
+        "started": {
+          "cinema": true,
+          "cinemaPlaying": true,
+          "mode": "cinema",
+          "playState": "CINEMA PLAY",
+          "htmlCinema": "true"
+        },
+        "stopped": {
+          "cinema": false,
+          "mode": "interactive",
+          "camera": "hero",
+          "htmlCinema": "false",
+          "label": "HERO"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "screenshot-download",
+      "title": "CAPTURE downloads a real PNG at render resolution",
+      "status": "PASS",
+      "durationMs": 411,
+      "detail": {
+        "suggested": "pistol-lab-pl01-2026-11-09T11-44-37.png",
+        "bytes": 1522410,
+        "width": 1411,
+        "height": 882,
+        "canvasSize": {
+          "width": 1411,
+          "height": 882
+        },
+        "renderScale": 0.9800000000000001,
+        "toast": "PNG captured at render resolution."
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "interactive",
+      "id": "viewport-picking",
+      "title": "Clicking the rendered model selects a component in 3D",
+      "status": "PASS",
+      "durationMs": 122,
+      "detail": {
+        "clicked": {
+          "id": "gripShell",
+          "x": 713.9783100356159,
+          "y": 497.0541209994843
+        },
+        "selected": "gripShell"
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "performance",
+      "id": "perf-standard",
+      "title": "STANDARD profile performance over a 6s window",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "fps": {
+          "mean": 59.99,
+          "median": 59.99,
+          "min": 59.75,
+          "max": 60.15,
+          "p95": 60.13,
+          "stddev": 0.09
+        },
+        "gpuMs": {
+          "mean": 12.49,
+          "median": 12.45,
+          "p95": 13.13,
+          "samples": 23
+        },
+        "cpuMs": {
+          "mean": 2.18,
+          "median": 1.88
+        },
+        "drawCalls": 169,
+        "triangles": 139834,
+        "resolution": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "renderScale": 1
+        },
+        "gpuTimer": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "performance",
+      "id": "perf-high",
+      "title": "HIGH profile performance over a 6s window",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "fps": {
+          "mean": 35.2,
+          "median": 35.26,
+          "min": 30.06,
+          "max": 43.98,
+          "p95": 40.77,
+          "stddev": 3.57
+        },
+        "gpuMs": {
+          "mean": 31.7,
+          "median": 31.16,
+          "p95": 40.4,
+          "samples": 23
+        },
+        "cpuMs": {
+          "mean": 3.33,
+          "median": 2.69
+        },
+        "drawCalls": 473,
+        "triangles": 419271,
+        "resolution": {
+          "width": 1008,
+          "height": 630,
+          "dpr": 0.7,
+          "renderScale": 0.7
+        },
+        "gpuTimer": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "context-loss",
+      "id": "lost-overlay",
+      "title": "loseContext() shows the explicit GPU context lost overlay",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "visible": true,
+        "title": "Rendering context suspended",
+        "stateText": "AWAITING CONTEXT RESTORE",
+        "reloadButton": true,
+        "glLost": true
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "context-loss",
+      "id": "real-restore",
+      "title": "Real webglcontextrestored event after restoreContext() (headless limitation probe)",
+      "status": "WARN",
+      "durationMs": 0,
+      "detail": {
+        "limitation": "Headless Chrome did not dispatch webglcontextrestored for WEBGL_lose_context.restoreContext(); verified with a direct canvas event listener.",
+        "restoreAttempt": {
+          "eventFired": false,
+          "isContextLost": true,
+          "overlayVisible": true
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "context-loss",
+      "id": "reload-recovery",
+      "title": "RELOAD SCENE recovers a fully working view",
+      "status": "PASS",
+      "durationMs": 0,
+      "detail": {
+        "ready": true,
+        "overlayHidden": true,
+        "fatalHidden": true,
+        "quality": "standard",
+        "canvasSize": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "context-loss",
+      "id": "synthetic-restore",
+      "title": "Synthetic webglcontextrestored probe (labelled synthetic, not used as recovery evidence)",
+      "status": "WARN",
+      "durationMs": 1,
+      "detail": {
+        "reason": "Synthetic dispatch produced browser errors, so it is not used as recovery evidence; the physical reload path is the verified recovery.",
+        "synthetic": {
+          "beforeOverlay": true,
+          "afterOverlay": false,
+          "stateText": "CONTEXT RESTORED / REBUILDING",
+          "toast": "",
+          "glLost": true,
+          "consoleErrors": [],
+          "pageErrors": [
+            {
+              "message": "Cannot read properties of null (reading 'precision')",
+              "stack": "TypeError: Cannot read properties of null (reading 'precision')\n    at getMaxPrecision (http://127.0.0.1:5187/vendor/three/three.module.js:2387:71)\n    at new WebGLCapabilities (http://127.0.0.1:5187/vendor/three/three.module.js:2414:23)\n    at initGLContext (http://127.0.0.1:5187/vendor/three/three.module.js:16274:19)\n    at HTMLCanvasElement.onContextRestore (http://127.0.0.1:5187/vendor/three/three.module.js:16962:4)\n    at eval (eval at evaluate (:370:30), <anonymous>:5:16)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+            }
+          ],
+          "failedRequests": [],
+          "badResponses": [],
+          "syntheticEvent": true,
+          "label": "SYNTHETIC webglcontextrestored dispatch — not a real browser restore"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "persistence",
+      "id": "persistence-save",
+      "title": "Settings changes are written to localStorage",
+      "status": "PASS",
+      "durationMs": 4685,
+      "detail": {
+        "initial": {
+          "raw": "{\"quality\":\"standard\",\"finish\":\"graphite\",\"environment\":\"neutral\",\"adaptive\":true,\"grain\":true,\"callouts\":true,\"reducedMotion\":false,\"autoRotate\":false,\"loop\":true,\"speed\":1,\"spread\":1,\"panels\":{\"left\":true,\"right\":true}}",
+          "parsed": {
+            "quality": "standard",
+            "finish": "graphite",
+            "environment": "neutral",
+            "adaptive": true,
+            "grain": true,
+            "callouts": true,
+            "reducedMotion": false,
+            "autoRotate": false,
+            "loop": true,
+            "speed": 1,
+            "spread": 1,
+            "panels": {
+              "left": true,
+              "right": true
+            }
+          },
+          "keys": [
+            "pistol-lab:settings:v1"
+          ]
+        },
+        "stored": {
+          "quality": "high",
+          "finish": "titanium",
+          "environment": "warm",
+          "adaptive": true,
+          "grain": true,
+          "callouts": true,
+          "reducedMotion": false,
+          "autoRotate": false,
+          "loop": false,
+          "speed": 1,
+          "spread": 1.4,
+          "panels": {
+            "left": true,
+            "right": false
+          }
+        },
+        "loopOff": {
+          "loop": false,
+          "checked": false,
+          "transportPressed": "false"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "persistence",
+      "id": "persistence-reload",
+      "title": "Quality/finish/environment/panel state survives a reload",
+      "status": "PASS",
+      "durationMs": 1603,
+      "detail": {
+        "quality": "high",
+        "finish": "titanium",
+        "environment": "warm",
+        "panels": {
+          "left": true,
+          "right": false
+        },
+        "htmlQuality": "high",
+        "htmlPanelRight": "closed",
+        "label": "HIGH",
+        "modelFinish": "titanium",
+        "studioEnvironment": "warm",
+        "spread": 1.4,
+        "modelSpread": 1.4,
+        "spreadSlider": "140",
+        "spreadValue": "140%",
+        "loop": false,
+        "loopChecked": false,
+        "loopTransport": "false",
+        "metrics": {
+          "fps": 22.46349681767127,
+          "averageFps": 27.155315287648598,
+          "cpuMs": 29.781800945724036,
+          "gpuMs": 37.918645,
+          "gpuTimer": true,
+          "drawCalls": 473,
+          "triangles": 419271,
+          "geometries": 98,
+          "textures": 25,
+          "width": 1296,
+          "height": 810,
+          "dpr": 0.9,
+          "renderScale": 0.9,
+          "vram": 75490560,
+          "quality": "high",
+          "effective": {
+            "gtao": true,
+            "dof": true,
+            "bloom": true
+          },
+          "msaa": 4
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "layout",
+      "id": "layout-1440x900",
+      "title": "1440×900 layout: no overflow, clipped chrome, missing content or contrast failures",
+      "status": "PASS",
+      "durationMs": 20,
+      "detail": {
+        "scrollWidth": 1440,
+        "horizontalOverflow": false,
+        "contrastSamples": [
+          {
+            "selector": ".tree-item__meta",
+            "ratio": 4.64,
+            "required": 4.5,
+            "fontSize": 7,
+            "color": "rgb(131, 124, 112)",
+            "background": "rgb(16, 15, 13)",
+            "sample": "SLD · SHELL"
+          },
+          {
+            "selector": ".status-foot span",
+            "ratio": 4.88,
+            "required": 4.5,
+            "fontSize": 7,
+            "color": "rgb(131, 124, 112)",
+            "background": "rgb(7, 7, 6)",
+            "sample": "PL-01 / MERIDIAN"
+          },
+          {
+            "selector": ".disclaimer",
+            "ratio": 4.88,
+            "required": 4.5,
+            "fontSize": 6.5,
+            "color": "rgb(131, 124, 112)",
+            "background": "rgb(7, 7, 6)",
+            "sample": "DISPLAY GEOMETRY ONLY · NO FUNCTIONAL ME"
+          },
+          {
+            "selector": ".eyebrow",
+            "ratio": 6.29,
+            "required": 4.5,
+            "fontSize": 8,
+            "color": "rgb(154, 147, 135)",
+            "background": "rgb(16, 15, 13)",
+            "sample": "01 / ASSEMBLY"
+          },
+          {
+            "selector": ".timeline__head span",
+            "ratio": 6.29,
+            "required": 4.5,
+            "fontSize": 7.5,
+            "color": "rgb(154, 147, 135)",
+            "background": "rgb(16, 15, 13)",
+            "sample": "EXPLOSION SEQUENCE / PL-01"
+          }
+        ],
+        "advisories": [
+          {
+            "severity": "advisory",
+            "type": "small-controls",
+            "detail": [
+              {
+                "selector": ".transport select",
+                "label": "0.25×\n                  0.5×\n ",
+                "width": 42,
+                "height": 8.5
+              }
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-hero",
+      "title": "Capture final-desktop-hero.png (1440×900, STANDARD, UI visible)",
+      "status": "PASS",
+      "durationMs": 487,
+      "detail": {
+        "bytes": 722900,
+        "meanLuminance": 7.22,
+        "stdLuminance": 19.94
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-inspection",
+      "title": "Capture final-desktop-inspection.png (selected part, populated dossier)",
+      "status": "PASS",
+      "durationMs": 2186,
+      "detail": {
+        "bytes": 601807,
+        "meanLuminance": 5.04,
+        "stdLuminance": 16.33
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-section",
+      "title": "Capture final-desktop-section.png (section cut enabled)",
+      "status": "PASS",
+      "durationMs": 3329,
+      "detail": {
+        "bytes": 686859,
+        "meanLuminance": 7.6,
+        "stdLuminance": 26.63
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-xray",
+      "title": "Capture final-desktop-xray.png (x-ray shell enabled)",
+      "status": "PASS",
+      "durationMs": 3293,
+      "detail": {
+        "bytes": 651617,
+        "meanLuminance": 4.78,
+        "stdLuminance": 16.75
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-wireframe",
+      "title": "Capture final-desktop-wireframe.png (wireframe debug)",
+      "status": "PASS",
+      "durationMs": 3368,
+      "detail": {
+        "bytes": 733759,
+        "meanLuminance": 5.23,
+        "stdLuminance": 18.99
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-help",
+      "title": "Capture final-desktop-help.png (help dialog)",
+      "status": "PASS",
+      "durationMs": 906,
+      "detail": {
+        "bytes": 162422,
+        "meanLuminance": 7.22,
+        "stdLuminance": 19.94
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-desktop-exploded",
+      "title": "Capture final-desktop-exploded.png (full explosion at HIGH, callouts)",
+      "status": "PASS",
+      "durationMs": 4360,
+      "detail": {
+        "bytes": 588239,
+        "meanLuminance": 5.08,
+        "stdLuminance": 18.98,
+        "state": {
+          "quality": "high",
+          "progress": 1,
+          "callouts": 8,
+          "guidesVisible": true,
+          "label": "EXPLODED",
+          "status": "EXPLODED"
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "layout",
+      "id": "layout-390x844",
+      "title": "390×844 mobile layout: default panels closed, no overflow, touch targets",
+      "status": "PASS",
+      "durationMs": 18,
+      "detail": {
+        "scrollWidth": 390,
+        "transport": {
+          "x": 0,
+          "y": 714.8,
+          "width": 390,
+          "height": 129.2,
+          "top": 714.8,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "touchTargets": [
+          {
+            "selector": ".transport button",
+            "label": "Reverse playback direction",
+            "width": 40,
+            "height": 44
+          },
+          {
+            "selector": ".transport button",
+            "label": "Play explosion sequence",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "selector": ".transport button",
+            "label": "LOOP",
+            "width": 37.3,
+            "height": 44
+          },
+          {
+            "selector": ".transport button",
+            "label": "INTERACTIVE",
+            "width": 58.2,
+            "height": 44
+          },
+          {
+            "selector": ".transport button",
+            "label": "CINEMA",
+            "width": 35.8,
+            "height": 44
+          },
+          {
+            "selector": ".transport button",
+            "label": "EXPLODE↗",
+            "width": 68,
+            "height": 44
+          },
+          {
+            "selector": ".transport button",
+            "label": "ASSEMBLE↙",
+            "width": 69.6,
+            "height": 44
+          },
+          {
+            "selector": ".topbar button",
+            "label": "◎\n                VIEW\n ",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "selector": ".topbar button",
+            "label": "◫\n                STANDA",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "selector": ".topbar button",
+            "label": "Open help and shortcuts",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "selector": ".topbar button",
+            "label": "Open settings",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "selector": ".panel-tab",
+            "label": "ASSEMBLY\n          ›",
+            "width": 28,
+            "height": 90.8
+          }
+        ],
+        "contrastSamples": [
+          {
+            "selector": ".timeline__head span",
+            "ratio": 6.29,
+            "required": 4.5,
+            "fontSize": 6.5,
+            "color": "rgb(154, 147, 135)",
+            "background": "rgb(16, 15, 13)",
+            "sample": "EXPLOSION SEQUENCE / PL-01"
+          },
+          {
+            "selector": ".timeline__labels span",
+            "ratio": 6.29,
+            "required": 4.5,
+            "fontSize": 6.5,
+            "color": "rgb(154, 147, 135)",
+            "background": "rgb(16, 15, 13)",
+            "sample": "ASSEMBLED"
+          },
+          {
+            "selector": ".transport .text-toggle",
+            "ratio": 11.59,
+            "required": 4.5,
+            "fontSize": 6.5,
+            "color": "rgb(226, 198, 143)",
+            "background": "rgb(16, 15, 13)",
+            "sample": "LOOP"
+          },
+          {
+            "selector": ".brand__title",
+            "ratio": 16.35,
+            "required": 4.5,
+            "fontSize": 13,
+            "color": "rgb(236, 231, 221)",
+            "background": "rgb(7, 7, 6)",
+            "sample": "PISTOL LAB"
+          },
+          {
+            "selector": "#model-status",
+            "ratio": 16.35,
+            "required": 4.5,
+            "fontSize": 11.5,
+            "color": "rgb(236, 231, 221)",
+            "background": "rgb(7, 7, 6)",
+            "sample": "ASSEMBLED"
+          }
+        ],
+        "advisories": [
+          {
+            "severity": "advisory",
+            "type": "small-controls",
+            "detail": [
+              {
+                "selector": ".transport select",
+                "label": "0.25×\n                  0.5×\n ",
+                "width": 38,
+                "height": 9
+              }
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-mobile-hero",
+      "title": "Capture final-mobile-hero.png (390×844, panels closed, no overflow)",
+      "status": "PASS",
+      "durationMs": 235,
+      "detail": {
+        "bytes": 209079,
+        "meanLuminance": 6.53,
+        "stdLuminance": 18.92
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-mobile-panel",
+      "title": "Capture final-mobile-panel.png (assembly drawer open)",
+      "status": "PASS",
+      "durationMs": 978,
+      "detail": {
+        "bytes": 78374,
+        "meanLuminance": 6.62,
+        "stdLuminance": 19.13,
+        "drawer": {
+          "panels": {
+            "left": true,
+            "right": false
+          },
+          "html": "open",
+          "rect": {
+            "left": 0,
+            "right": 344,
+            "width": 344,
+            "top": 0,
+            "bottom": 844
+          },
+          "visible": true,
+          "treeItems": 19,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scrollWidth": 390
+        }
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "layout",
+      "id": "layout-1024x768",
+      "title": "1024×768 tablet layout: no overflow or clipped chrome",
+      "status": "PASS",
+      "durationMs": 8,
+      "detail": {
+        "scrollWidth": 1024,
+        "panels": {
+          "left": "closed",
+          "right": "closed"
+        },
+        "transport": {
+          "x": 16,
+          "y": 652,
+          "width": 992,
+          "height": 100,
+          "top": 652,
+          "right": 1008,
+          "bottom": 752,
+          "left": 16
+        },
+        "advisories": [
+          {
+            "severity": "advisory",
+            "type": "small-controls",
+            "detail": [
+              {
+                "selector": ".transport select",
+                "label": "0.25×\n                  0.5×\n ",
+                "width": 42,
+                "height": 8.5
+              }
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "browserProblems": null
+    },
+    {
+      "section": "evidence",
+      "id": "shot-tablet-hero",
+      "title": "Capture final-tablet-hero.png (1024×768)",
+      "status": "PASS",
+      "durationMs": 318,
+      "detail": {
+        "bytes": 511753,
+        "meanLuminance": 8.53,
+        "stdLuminance": 21.52
+      },
+      "error": null,
+      "browserProblems": null
+    }
+  ],
+  "performance": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "sampleWindowMs": 6000,
+    "profiles": {
+      "standard": {
+        "quality": "standard",
+        "requestedQuality": "standard",
+        "windowSeconds": 6.08,
+        "samples": 23,
+        "fps": {
+          "mean": 59.99,
+          "median": 59.99,
+          "min": 59.75,
+          "max": 60.15,
+          "p95": 60.13,
+          "stddev": 0.09
+        },
+        "gpuMs": {
+          "mean": 12.49,
+          "median": 12.45,
+          "p95": 13.13,
+          "samples": 23
+        },
+        "cpuMs": {
+          "mean": 2.18,
+          "median": 1.88
+        },
+        "drawCalls": 169,
+        "triangles": 139834,
+        "geometries": 98,
+        "textures": 18,
+        "resolution": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "renderScale": 1
+        },
+        "dpr": 1,
+        "renderScale": 1,
+        "renderScaleValues": [
+          1
+        ],
+        "resolutionValues": [
+          "1440x900"
+        ],
+        "profile": {
+          "msaa": 2,
+          "gtao": false,
+          "dof": false,
+          "bloom": true,
+          "targetFps": 56
+        },
+        "effective": {
+          "gtao": false,
+          "dof": false,
+          "bloom": true
+        },
+        "adaptive": true,
+        "gpuTimer": true,
+        "vramBytes": 66314880
+      },
+      "high": {
+        "quality": "high",
+        "requestedQuality": "high",
+        "windowSeconds": 6.11,
+        "samples": 23,
+        "fps": {
+          "mean": 35.2,
+          "median": 35.26,
+          "min": 30.06,
+          "max": 43.98,
+          "p95": 40.77,
+          "stddev": 3.57
+        },
+        "gpuMs": {
+          "mean": 31.7,
+          "median": 31.16,
+          "p95": 40.4,
+          "samples": 23
+        },
+        "cpuMs": {
+          "mean": 3.33,
+          "median": 2.69
+        },
+        "drawCalls": 473,
+        "triangles": 419271,
+        "geometries": 98,
+        "textures": 25,
+        "resolution": {
+          "width": 1008,
+          "height": 630,
+          "dpr": 0.7,
+          "renderScale": 0.7
+        },
+        "dpr": 0.7,
+        "renderScale": 0.7,
+        "renderScaleValues": [
+          0.9,
+          0.8,
+          0.7
+        ],
+        "resolutionValues": [
+          "1296x810",
+          "1152x720",
+          "1008x630"
+        ],
+        "profile": {
+          "msaa": 4,
+          "gtao": true,
+          "dof": true,
+          "bloom": true,
+          "targetFps": 56
+        },
+        "effective": {
+          "gtao": true,
+          "dof": true,
+          "bloom": true
+        },
+        "adaptive": true,
+        "gpuTimer": true,
+        "vramBytes": 47289600
+      }
+    },
+    "note": "Measured on the actual page render loop with requestAnimationFrame FPS and EXT_disjoint_timer_query_webgl2 GPU frame time. Adaptive resolution was left at its saved default (ON) and its effect is reported via renderScale/resolution."
+  },
+  "contextLoss": {
+    "explicitOverlay": {
+      "visible": true,
+      "title": "Rendering context suspended",
+      "stateText": "AWAITING CONTEXT RESTORE",
+      "reloadButton": true,
+      "glLost": true
+    },
+    "simulatedLossFlag": {
+      "isContextLost": true
+    },
+    "realRestoreAttempt": {
+      "eventFired": false,
+      "isContextLost": true,
+      "overlayVisible": true
+    },
+    "syntheticRestore": {
+      "beforeOverlay": true,
+      "afterOverlay": false,
+      "stateText": "CONTEXT RESTORED / REBUILDING",
+      "toast": "",
+      "glLost": true,
+      "consoleErrors": [],
+      "pageErrors": [
+        {
+          "message": "Cannot read properties of null (reading 'precision')",
+          "stack": "TypeError: Cannot read properties of null (reading 'precision')\n    at getMaxPrecision (http://127.0.0.1:5187/vendor/three/three.module.js:2387:71)\n    at new WebGLCapabilities (http://127.0.0.1:5187/vendor/three/three.module.js:2414:23)\n    at initGLContext (http://127.0.0.1:5187/vendor/three/three.module.js:16274:19)\n    at HTMLCanvasElement.onContextRestore (http://127.0.0.1:5187/vendor/three/three.module.js:16962:4)\n    at eval (eval at evaluate (:370:30), <anonymous>:5:16)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        }
+      ],
+      "failedRequests": [],
+      "badResponses": [],
+      "syntheticEvent": true,
+      "label": "SYNTHETIC webglcontextrestored dispatch — not a real browser restore"
+    },
+    "reloadRecovery": {
+      "ready": true,
+      "overlayHidden": true,
+      "fatalHidden": true,
+      "quality": "standard",
+      "canvasSize": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "browserNoiseDuringTest": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "reloadConsoleErrors": [],
+      "syntheticConsoleErrors": [],
+      "syntheticPageErrors": [
+        {
+          "message": "Cannot read properties of null (reading 'precision')",
+          "stack": "TypeError: Cannot read properties of null (reading 'precision')\n    at getMaxPrecision (http://127.0.0.1:5187/vendor/three/three.module.js:2387:71)\n    at new WebGLCapabilities (http://127.0.0.1:5187/vendor/three/three.module.js:2414:23)\n    at initGLContext (http://127.0.0.1:5187/vendor/three/three.module.js:16274:19)\n    at HTMLCanvasElement.onContextRestore (http://127.0.0.1:5187/vendor/three/three.module.js:16962:4)\n    at eval (eval at evaluate (:370:30), <anonymous>:5:16)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        }
+      ]
+    },
+    "limitation": "Headless Chrome did not dispatch a real webglcontextrestored event after WEBGL_lose_context.restoreContext() (observed here and in a minimal WebGL probe). The explicit lost overlay and the in-app RELOAD SCENE recovery path were verified against the running app. A synthetic webglcontextrestored dispatch is labelled synthetic, exercises the UI recovery handler only, and is not treated as a real restore."
+  },
+  "persistence": {
+    "storageKey": "pistol-lab:settings:v1",
+    "saved": {
+      "quality": "high",
+      "finish": "titanium",
+      "environment": "warm",
+      "adaptive": true,
+      "grain": true,
+      "callouts": true,
+      "reducedMotion": false,
+      "autoRotate": false,
+      "loop": false,
+      "speed": 1,
+      "spread": 1.4,
+      "panels": {
+        "left": true,
+        "right": false
+      }
+    }
+  },
+  "layoutAudits": [
+    {
+      "label": "1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "rects": {
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 68,
+          "top": 0,
+          "right": 1440,
+          "bottom": 68,
+          "left": 0
+        },
+        "panelLeft": {
+          "x": 20,
+          "y": 84,
+          "width": 280,
+          "height": 672,
+          "top": 84,
+          "right": 300,
+          "bottom": 756,
+          "left": 20
+        },
+        "panelRight": {
+          "x": 1108,
+          "y": 84,
+          "width": 312,
+          "height": 672,
+          "top": 84,
+          "right": 1420,
+          "bottom": 756,
+          "left": 1108
+        },
+        "transport": {
+          "x": 20,
+          "y": 776,
+          "width": 1400,
+          "height": 104,
+          "top": 776,
+          "right": 1420,
+          "bottom": 880,
+          "left": 20
+        },
+        "statusDock": {
+          "x": 328,
+          "y": 631.7,
+          "width": 420,
+          "height": 136.3,
+          "top": 631.7,
+          "right": 748,
+          "bottom": 768,
+          "left": 328
+        },
+        "toolRail": {
+          "x": 328,
+          "y": 104,
+          "width": 56,
+          "height": 378,
+          "top": 104,
+          "right": 384,
+          "bottom": 482,
+          "left": 328
+        },
+        "disclaimer": {
+          "x": 328,
+          "y": 77,
+          "width": 257.2,
+          "height": 17.1,
+          "top": 77,
+          "right": 585.2,
+          "bottom": 94.1,
+          "left": 328
+        },
+        "tabLeft": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabRight": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "uiRestore": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "timeline": {
+          "x": 299,
+          "y": 794.8,
+          "width": 718,
+          "height": 66.3,
+          "top": 794.8,
+          "right": 1017,
+          "bottom": 861.1,
+          "left": 299
+        },
+        "inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tree": {
+          "x": 21,
+          "y": 285.4,
+          "width": 278,
+          "height": 416.6,
+          "top": 285.4,
+          "right": 299,
+          "bottom": 702,
+          "left": 21
+        },
+        "search": {
+          "x": 66,
+          "y": 209.4,
+          "width": 185,
+          "height": 20,
+          "top": 209.4,
+          "right": 251,
+          "bottom": 229.4,
+          "left": 66
+        },
+        "helpButton": {
+          "x": 1344,
+          "y": 16.5,
+          "width": 34,
+          "height": 34,
+          "top": 16.5,
+          "right": 1378,
+          "bottom": 50.5,
+          "left": 1344
+        },
+        "settingsButton": {
+          "x": 1386,
+          "y": 16.5,
+          "width": 34,
+          "height": 34,
+          "top": 16.5,
+          "right": 1420,
+          "bottom": 50.5,
+          "left": 1386
+        },
+        "viewButton": {
+          "x": 1082.8,
+          "y": 16.5,
+          "width": 94,
+          "height": 34,
+          "top": 16.5,
+          "right": 1176.8,
+          "bottom": 50.5,
+          "left": 1082.8
+        },
+        "qualityButton": {
+          "x": 1184.8,
+          "y": 16.5,
+          "width": 109.2,
+          "height": 34,
+          "top": 16.5,
+          "right": 1294,
+          "bottom": 50.5,
+          "left": 1184.8
+        },
+        "playButton": {
+          "x": 78,
+          "y": 809,
+          "width": 38,
+          "height": 38,
+          "top": 809,
+          "right": 116,
+          "bottom": 847,
+          "left": 78
+        },
+        "explodeButton": {
+          "x": 1241.5,
+          "y": 830,
+          "width": 74,
+          "height": 28,
+          "top": 830,
+          "right": 1315.6,
+          "bottom": 858,
+          "left": 1241.5
+        },
+        "assembleButton": {
+          "x": 1321.6,
+          "y": 830,
+          "width": 79.4,
+          "height": 28,
+          "top": 830,
+          "right": 1401,
+          "bottom": 858,
+          "left": 1321.6
+        }
+      },
+      "controls": {
+        "offenders": [],
+        "smallest": [
+          {
+            "selector": ".transport select",
+            "label": "0.25×\n                  0.5×\n ",
+            "width": 42,
+            "height": 8.5
+          }
+        ]
+      },
+      "touchTargets": [],
+      "textOverflow": [],
+      "contrast": [
+        {
+          "selector": ".tree-item__meta",
+          "ratio": 4.64,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(131, 124, 112)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "SLD · SHELL"
+        },
+        {
+          "selector": ".status-foot span",
+          "ratio": 4.88,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(131, 124, 112)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PL-01 / MERIDIAN"
+        },
+        {
+          "selector": ".disclaimer",
+          "ratio": 4.88,
+          "required": 4.5,
+          "fontSize": 6.5,
+          "color": "rgb(131, 124, 112)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "DISPLAY GEOMETRY ONLY · NO FUNCTIONAL ME"
+        },
+        {
+          "selector": ".eyebrow",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 8,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "01 / ASSEMBLY"
+        },
+        {
+          "selector": ".timeline__head span",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 7.5,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "EXPLOSION SEQUENCE / PL-01"
+        },
+        {
+          "selector": ".timeline__labels span",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "ASSEMBLED"
+        },
+        {
+          "selector": ".nonfunctional-note p",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 10.5,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "No working fire-control mechanism, inter"
+        },
+        {
+          "selector": ".brand__sub",
+          "ratio": 6.62,
+          "required": 4.5,
+          "fontSize": 8,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PRECISION DISPLAY SYSTEMS"
+        },
+        {
+          "selector": ".status-grid span",
+          "ratio": 6.62,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "GPU Intel"
+        },
+        {
+          "selector": ".tree-item__name",
+          "ratio": 10.05,
+          "required": 4.5,
+          "fontSize": 11.5,
+          "color": "rgb(194, 187, 174)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "Slide Shell"
+        },
+        {
+          "selector": ".inspector-empty__copy",
+          "ratio": 10.05,
+          "required": 4.5,
+          "fontSize": 11.5,
+          "color": "rgb(194, 187, 174)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "A study in mass, tolerance and negative "
+        },
+        {
+          "selector": ".transport .text-toggle",
+          "ratio": 11.59,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(226, 198, 143)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "LOOP"
+        },
+        {
+          "selector": ".panel h2",
+          "ratio": 15.55,
+          "required": 4.5,
+          "fontSize": 15,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "Component Tree"
+        },
+        {
+          "selector": ".brand__title",
+          "ratio": 16.35,
+          "required": 4.5,
+          "fontSize": 15,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PISTOL LAB"
+        },
+        {
+          "selector": "#model-status",
+          "ratio": 16.35,
+          "required": 4.5,
+          "fontSize": 12.5,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "ASSEMBLED"
+        }
+      ],
+      "missing": [],
+      "panels": {
+        "left": "open",
+        "right": "open"
+      },
+      "hud": "visible",
+      "quality": "standard",
+      "issues": [
+        {
+          "severity": "advisory",
+          "type": "small-controls",
+          "detail": [
+            {
+              "selector": ".transport select",
+              "label": "0.25×\n                  0.5×\n ",
+              "width": 42,
+              "height": 8.5
+            }
+          ]
+        }
+      ],
+      "seriousIssueCount": 0
+    },
+    {
+      "label": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "horizontalOverflow": false,
+      "rects": {
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 56,
+          "top": 0,
+          "right": 390,
+          "bottom": 56,
+          "left": 0
+        },
+        "panelLeft": {
+          "x": -368,
+          "y": 0,
+          "width": 344,
+          "height": 844,
+          "top": 0,
+          "right": -24,
+          "bottom": 844,
+          "left": -368
+        },
+        "panelRight": {
+          "x": 414,
+          "y": 0,
+          "width": 360,
+          "height": 844,
+          "top": 0,
+          "right": 774,
+          "bottom": 844,
+          "left": 414
+        },
+        "transport": {
+          "x": 0,
+          "y": 714.8,
+          "width": 390,
+          "height": 129.2,
+          "top": 714.8,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "statusDock": {
+          "x": 12,
+          "y": 665.6,
+          "width": 366,
+          "height": 40.4,
+          "top": 665.6,
+          "right": 378,
+          "bottom": 706,
+          "left": 12
+        },
+        "toolRail": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "disclaimer": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabLeft": {
+          "x": 0,
+          "y": 376.6,
+          "width": 28,
+          "height": 90.8,
+          "top": 376.6,
+          "right": 28,
+          "bottom": 467.4,
+          "left": 0
+        },
+        "tabRight": {
+          "x": 362,
+          "y": 374,
+          "width": 28,
+          "height": 96,
+          "top": 374,
+          "right": 390,
+          "bottom": 470,
+          "left": 362
+        },
+        "uiRestore": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "timeline": {
+          "x": 111,
+          "y": 723.8,
+          "width": 267,
+          "height": 60.2,
+          "top": 723.8,
+          "right": 378,
+          "bottom": 784,
+          "left": 111
+        },
+        "inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tree": {
+          "x": -368,
+          "y": 233,
+          "width": 343,
+          "height": 544,
+          "top": 233,
+          "right": -25,
+          "bottom": 777,
+          "left": -368
+        },
+        "search": {
+          "x": -325,
+          "y": 139,
+          "width": 254,
+          "height": 20,
+          "top": 139,
+          "right": -71,
+          "bottom": 159,
+          "left": -325
+        },
+        "helpButton": {
+          "x": 286,
+          "y": 5.5,
+          "width": 44,
+          "height": 44,
+          "top": 5.5,
+          "right": 330,
+          "bottom": 49.5,
+          "left": 286
+        },
+        "settingsButton": {
+          "x": 334,
+          "y": 5.5,
+          "width": 44,
+          "height": 44,
+          "top": 5.5,
+          "right": 378,
+          "bottom": 49.5,
+          "left": 334
+        },
+        "viewButton": {
+          "x": 190,
+          "y": 5.5,
+          "width": 44,
+          "height": 44,
+          "top": 5.5,
+          "right": 234,
+          "bottom": 49.5,
+          "left": 190
+        },
+        "qualityButton": {
+          "x": 238,
+          "y": 5.5,
+          "width": 44,
+          "height": 44,
+          "top": 5.5,
+          "right": 282,
+          "bottom": 49.5,
+          "left": 238
+        },
+        "playButton": {
+          "x": 57,
+          "y": 731.9,
+          "width": 44,
+          "height": 44,
+          "top": 731.9,
+          "right": 101,
+          "bottom": 775.9,
+          "left": 57
+        },
+        "explodeButton": {
+          "x": 236.4,
+          "y": 791,
+          "width": 68,
+          "height": 44,
+          "top": 791,
+          "right": 304.4,
+          "bottom": 835,
+          "left": 236.4
+        },
+        "assembleButton": {
+          "x": 308.4,
+          "y": 791,
+          "width": 69.6,
+          "height": 44,
+          "top": 791,
+          "right": 378,
+          "bottom": 835,
+          "left": 308.4
+        }
+      },
+      "controls": {
+        "offenders": [],
+        "smallest": [
+          {
+            "selector": ".transport select",
+            "label": "0.25×\n                  0.5×\n ",
+            "width": 38,
+            "height": 9
+          }
+        ]
+      },
+      "touchTargets": [
+        {
+          "selector": ".transport button",
+          "label": "Reverse playback direction",
+          "width": 40,
+          "height": 44
+        },
+        {
+          "selector": ".transport button",
+          "label": "Play explosion sequence",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "selector": ".transport button",
+          "label": "LOOP",
+          "width": 37.3,
+          "height": 44
+        },
+        {
+          "selector": ".transport button",
+          "label": "INTERACTIVE",
+          "width": 58.2,
+          "height": 44
+        },
+        {
+          "selector": ".transport button",
+          "label": "CINEMA",
+          "width": 35.8,
+          "height": 44
+        },
+        {
+          "selector": ".transport button",
+          "label": "EXPLODE↗",
+          "width": 68,
+          "height": 44
+        },
+        {
+          "selector": ".transport button",
+          "label": "ASSEMBLE↙",
+          "width": 69.6,
+          "height": 44
+        },
+        {
+          "selector": ".topbar button",
+          "label": "◎\n                VIEW\n ",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "selector": ".topbar button",
+          "label": "◫\n                STANDA",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "selector": ".topbar button",
+          "label": "Open help and shortcuts",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "selector": ".topbar button",
+          "label": "Open settings",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "selector": ".panel-tab",
+          "label": "ASSEMBLY\n          ›",
+          "width": 28,
+          "height": 90.8
+        },
+        {
+          "selector": ".panel-tab",
+          "label": "INSPECTOR\n          ‹",
+          "width": 28,
+          "height": 96
+        }
+      ],
+      "textOverflow": [],
+      "contrast": [
+        {
+          "selector": ".timeline__head span",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 6.5,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "EXPLOSION SEQUENCE / PL-01"
+        },
+        {
+          "selector": ".timeline__labels span",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 6.5,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "ASSEMBLED"
+        },
+        {
+          "selector": ".transport .text-toggle",
+          "ratio": 11.59,
+          "required": 4.5,
+          "fontSize": 6.5,
+          "color": "rgb(226, 198, 143)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "LOOP"
+        },
+        {
+          "selector": ".brand__title",
+          "ratio": 16.35,
+          "required": 4.5,
+          "fontSize": 13,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PISTOL LAB"
+        },
+        {
+          "selector": "#model-status",
+          "ratio": 16.35,
+          "required": 4.5,
+          "fontSize": 11.5,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "ASSEMBLED"
+        }
+      ],
+      "missing": [],
+      "panels": {
+        "left": "closed",
+        "right": "closed"
+      },
+      "hud": "visible",
+      "quality": "standard",
+      "issues": [
+        {
+          "severity": "advisory",
+          "type": "small-controls",
+          "detail": [
+            {
+              "selector": ".transport select",
+              "label": "0.25×\n                  0.5×\n ",
+              "width": 38,
+              "height": 9
+            }
+          ]
+        }
+      ],
+      "seriousIssueCount": 0
+    },
+    {
+      "label": "1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scrollWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "horizontalOverflow": false,
+      "rects": {
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 68,
+          "top": 0,
+          "right": 1024,
+          "bottom": 68,
+          "left": 0
+        },
+        "panelLeft": {
+          "x": -260,
+          "y": 80,
+          "width": 244,
+          "height": 552,
+          "top": 80,
+          "right": -16,
+          "bottom": 632,
+          "left": -260
+        },
+        "panelRight": {
+          "x": 1040,
+          "y": 80,
+          "width": 276,
+          "height": 552,
+          "top": 80,
+          "right": 1316,
+          "bottom": 632,
+          "left": 1040
+        },
+        "transport": {
+          "x": 16,
+          "y": 652,
+          "width": 992,
+          "height": 100,
+          "top": 652,
+          "right": 1008,
+          "bottom": 752,
+          "left": 16
+        },
+        "statusDock": {
+          "x": 52,
+          "y": 507.7,
+          "width": 396,
+          "height": 136.3,
+          "top": 507.7,
+          "right": 448,
+          "bottom": 644,
+          "left": 52
+        },
+        "toolRail": {
+          "x": 52,
+          "y": 100,
+          "width": 56,
+          "height": 378,
+          "top": 100,
+          "right": 108,
+          "bottom": 478,
+          "left": 52
+        },
+        "disclaimer": {
+          "x": 52,
+          "y": 77,
+          "width": 257.2,
+          "height": 17.1,
+          "top": 77,
+          "right": 309.2,
+          "bottom": 94.1,
+          "left": 52
+        },
+        "tabLeft": {
+          "x": 0,
+          "y": 338.8,
+          "width": 28,
+          "height": 90.4,
+          "top": 338.8,
+          "right": 28,
+          "bottom": 429.2,
+          "left": 0
+        },
+        "tabRight": {
+          "x": 996,
+          "y": 336,
+          "width": 28,
+          "height": 96,
+          "top": 336,
+          "right": 1024,
+          "bottom": 432,
+          "left": 996
+        },
+        "uiRestore": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "timeline": {
+          "x": 247,
+          "y": 668.8,
+          "width": 400,
+          "height": 66.3,
+          "top": 668.8,
+          "right": 647,
+          "bottom": 735.1,
+          "left": 247
+        },
+        "inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tree": {
+          "x": -259,
+          "y": 277.4,
+          "width": 242,
+          "height": 300.6,
+          "top": 277.4,
+          "right": -17,
+          "bottom": 578,
+          "left": -259
+        },
+        "search": {
+          "x": -216,
+          "y": 201.4,
+          "width": 153,
+          "height": 20,
+          "top": 201.4,
+          "right": -63,
+          "bottom": 221.4,
+          "left": -216
+        },
+        "helpButton": {
+          "x": 932,
+          "y": 16.5,
+          "width": 34,
+          "height": 34,
+          "top": 16.5,
+          "right": 966,
+          "bottom": 50.5,
+          "left": 932
+        },
+        "settingsButton": {
+          "x": 974,
+          "y": 16.5,
+          "width": 34,
+          "height": 34,
+          "top": 16.5,
+          "right": 1008,
+          "bottom": 50.5,
+          "left": 974
+        },
+        "viewButton": {
+          "x": 676.8,
+          "y": 16.5,
+          "width": 88,
+          "height": 34,
+          "top": 16.5,
+          "right": 764.8,
+          "bottom": 50.5,
+          "left": 676.8
+        },
+        "qualityButton": {
+          "x": 772.8,
+          "y": 16.5,
+          "width": 109.2,
+          "height": 34,
+          "top": 16.5,
+          "right": 882,
+          "bottom": 50.5,
+          "left": 772.8
+        },
+        "playButton": {
+          "x": 70,
+          "y": 683,
+          "width": 38,
+          "height": 38,
+          "top": 683,
+          "right": 108,
+          "bottom": 721,
+          "left": 70
+        },
+        "explodeButton": {
+          "x": 833.5,
+          "y": 704,
+          "width": 74,
+          "height": 28,
+          "top": 704,
+          "right": 907.6,
+          "bottom": 732,
+          "left": 833.5
+        },
+        "assembleButton": {
+          "x": 913.6,
+          "y": 704,
+          "width": 79.4,
+          "height": 28,
+          "top": 704,
+          "right": 993,
+          "bottom": 732,
+          "left": 913.6
+        }
+      },
+      "controls": {
+        "offenders": [],
+        "smallest": [
+          {
+            "selector": ".transport select",
+            "label": "0.25×\n                  0.5×\n ",
+            "width": 42,
+            "height": 8.5
+          }
+        ]
+      },
+      "touchTargets": [],
+      "textOverflow": [],
+      "contrast": [
+        {
+          "selector": ".status-foot span",
+          "ratio": 4.88,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(131, 124, 112)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PL-01 / MERIDIAN"
+        },
+        {
+          "selector": ".disclaimer",
+          "ratio": 4.88,
+          "required": 4.5,
+          "fontSize": 6.5,
+          "color": "rgb(131, 124, 112)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "DISPLAY GEOMETRY ONLY · NO FUNCTIONAL ME"
+        },
+        {
+          "selector": ".timeline__head span",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 7.5,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "EXPLOSION SEQUENCE / PL-01"
+        },
+        {
+          "selector": ".timeline__labels span",
+          "ratio": 6.29,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "ASSEMBLED"
+        },
+        {
+          "selector": ".brand__sub",
+          "ratio": 6.62,
+          "required": 4.5,
+          "fontSize": 8,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PRECISION DISPLAY SYSTEMS"
+        },
+        {
+          "selector": ".status-grid span",
+          "ratio": 6.62,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(154, 147, 135)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "GPU Intel"
+        },
+        {
+          "selector": ".transport .text-toggle",
+          "ratio": 11.59,
+          "required": 4.5,
+          "fontSize": 7,
+          "color": "rgb(226, 198, 143)",
+          "background": "rgb(16, 15, 13)",
+          "sample": "LOOP"
+        },
+        {
+          "selector": ".brand__title",
+          "ratio": 16.35,
+          "required": 4.5,
+          "fontSize": 15,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "PISTOL LAB"
+        },
+        {
+          "selector": "#model-status",
+          "ratio": 16.35,
+          "required": 4.5,
+          "fontSize": 12.5,
+          "color": "rgb(236, 231, 221)",
+          "background": "rgb(7, 7, 6)",
+          "sample": "ASSEMBLED"
+        }
+      ],
+      "missing": [],
+      "panels": {
+        "left": "closed",
+        "right": "closed"
+      },
+      "hud": "visible",
+      "quality": "standard",
+      "issues": [
+        {
+          "severity": "advisory",
+          "type": "small-controls",
+          "detail": [
+            {
+              "selector": ".transport select",
+              "label": "0.25×\n                  0.5×\n ",
+              "width": 42,
+              "height": 8.5
+            }
+          ]
+        }
+      ],
+      "seriousIssueCount": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "final-desktop-hero.png",
+      "file": "docs/screens/final-desktop-hero.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-hero.png",
+      "caption": "PL-01 Meridian hero view at 1440×900, default STANDARD profile with the full inspection interface visible.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 722900,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "8f4c81fe7cb38ee3579edb323e3e5278ff14986aa5f28a1599216bbded0ea559",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1577702,
+        "meanLuminance": 7.22,
+        "stdLuminance": 19.94,
+        "centerMeanLuminance": 22.97,
+        "centerStdLuminance": 31.86,
+        "nonDarkRatio": 0.1295,
+        "populatedLumaBuckets": 8
+      },
+      "capturedAt": "2026-11-09T11:45:23.165Z"
+    },
+    {
+      "name": "final-desktop-inspection.png",
+      "file": "docs/screens/final-desktop-inspection.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-inspection.png",
+      "caption": "Slide Shell selected and focused in inspection view; the Component Dossier is populated and the part is outlined.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 601807,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "aea5b97b60b820e5757c28be9b2906d1ac41e537a607a44331a45df790cabd3c",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1408562,
+        "meanLuminance": 5.04,
+        "stdLuminance": 16.33,
+        "centerMeanLuminance": 12.88,
+        "centerStdLuminance": 27.21,
+        "nonDarkRatio": 0.0844,
+        "populatedLumaBuckets": 6
+      },
+      "capturedAt": "2026-11-09T11:45:25.352Z"
+    },
+    {
+      "name": "final-desktop-section.png",
+      "file": "docs/screens/final-desktop-section.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-section.png",
+      "caption": "Section cut enabled on the assembled object — a real clipping plane slices the display shells.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 686859,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "b90d2a7c3fa7f4882c0b98038dba756fd030c622d3c9b23e177a198e53a4bdf8",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1565336,
+        "meanLuminance": 7.6,
+        "stdLuminance": 26.63,
+        "centerMeanLuminance": 23.94,
+        "centerStdLuminance": 47.33,
+        "nonDarkRatio": 0.0793,
+        "populatedLumaBuckets": 13
+      },
+      "capturedAt": "2026-11-09T11:45:28.681Z"
+    },
+    {
+      "name": "final-desktop-xray.png",
+      "file": "docs/screens/final-desktop-xray.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-xray.png",
+      "caption": "X-ray shell enabled: external shells turn translucent so the internal display modules read through them.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 651617,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "fbecaf746b256bebc99e0f53b2570173d4a661d1b7e3f0e6d0788209cec8f60c",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1512034,
+        "meanLuminance": 4.78,
+        "stdLuminance": 16.75,
+        "centerMeanLuminance": 13.75,
+        "centerStdLuminance": 29.11,
+        "nonDarkRatio": 0.0586,
+        "populatedLumaBuckets": 7
+      },
+      "capturedAt": "2026-11-09T11:45:31.974Z"
+    },
+    {
+      "name": "final-desktop-wireframe.png",
+      "file": "docs/screens/final-desktop-wireframe.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-wireframe.png",
+      "caption": "Wireframe debug view: the procedural triangulation on every display component.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 733759,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "b259c19e3f7f62f9a99f7946850b6856f035c83b1f4e32f07dfadc1c06db19c9",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1629760,
+        "meanLuminance": 5.23,
+        "stdLuminance": 18.99,
+        "centerMeanLuminance": 15.15,
+        "centerStdLuminance": 32.93,
+        "nonDarkRatio": 0.0631,
+        "populatedLumaBuckets": 8
+      },
+      "capturedAt": "2026-11-09T11:45:35.342Z"
+    },
+    {
+      "name": "final-desktop-help.png",
+      "file": "docs/screens/final-desktop-help.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-help.png",
+      "caption": "Operator manual: help and keyboard shortcut dialog at 1440×900.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 162422,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "1125b4a0ba5de8d2876953d2618af76c331226efcda6bb9cf94b697ddb4c4089",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1579804,
+        "meanLuminance": 7.22,
+        "stdLuminance": 19.94,
+        "centerMeanLuminance": 22.97,
+        "centerStdLuminance": 31.86,
+        "nonDarkRatio": 0.1295,
+        "populatedLumaBuckets": 8
+      },
+      "capturedAt": "2026-11-09T11:45:36.193Z"
+    },
+    {
+      "name": "final-desktop-exploded.png",
+      "file": "docs/screens/final-desktop-exploded.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-desktop-exploded.png",
+      "caption": "Full explosion (progress 1.0) at HIGH profile, with projected callouts and explosion guide paths visible.",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "high",
+      "adaptive": false,
+      "bytes": 588239,
+      "pngWidth": 1440,
+      "pngHeight": 900,
+      "pngSha256": "3115f6ea199fc0e461bd2db1c33d4dadfafab8177d97fa4ff00832c58fcabbee",
+      "analysis": {
+        "width": 1440,
+        "height": 900,
+        "pngBytes": 1320664,
+        "meanLuminance": 5.08,
+        "stdLuminance": 18.98,
+        "centerMeanLuminance": 14.85,
+        "centerStdLuminance": 33.21,
+        "nonDarkRatio": 0.0741,
+        "populatedLumaBuckets": 7
+      },
+      "capturedAt": "2026-11-09T11:45:40.608Z"
+    },
+    {
+      "name": "final-mobile-hero.png",
+      "file": "docs/screens/final-mobile-hero.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-mobile-hero.png",
+      "caption": "Mobile hero at 390×844: both rails closed by default, 3D object owns the viewport, compact transport dock.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 209079,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "pngSha256": "8558b4fd3bb5264c3dcd80852edc2232ea151310fce8b232130a0ac62532e5ce",
+      "analysis": {
+        "width": 390,
+        "height": 844,
+        "pngBytes": 384121,
+        "meanLuminance": 6.53,
+        "stdLuminance": 18.92,
+        "centerMeanLuminance": 17.11,
+        "centerStdLuminance": 29.75,
+        "nonDarkRatio": 0.1146,
+        "populatedLumaBuckets": 6
+      },
+      "capturedAt": "2026-11-09T11:45:44.382Z"
+    },
+    {
+      "name": "final-mobile-panel.png",
+      "file": "docs/screens/final-mobile-panel.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-mobile-panel.png",
+      "caption": "Mobile assembly drawer open at 390×844: the component tree slides over the viewport without horizontal overflow.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 78374,
+      "pngWidth": 390,
+      "pngHeight": 844,
+      "pngSha256": "05938dde50e09243bb5d01e7fb8a2a63c749bce4add9fef10b404824bcb8dc4e",
+      "analysis": {
+        "width": 390,
+        "height": 844,
+        "pngBytes": 387267,
+        "meanLuminance": 6.62,
+        "stdLuminance": 19.13,
+        "centerMeanLuminance": 17.2,
+        "centerStdLuminance": 29.82,
+        "nonDarkRatio": 0.1157,
+        "populatedLumaBuckets": 6
+      },
+      "capturedAt": "2026-11-09T11:45:45.364Z"
+    },
+    {
+      "name": "final-tablet-hero.png",
+      "file": "docs/screens/final-tablet-hero.png",
+      "absolutePath": "D:\\workspace\\许愿池\\projects\\pistol-lab\\docs\\screens\\final-tablet-hero.png",
+      "caption": "Tablet hero at 1024×768: responsive rails collapse off-canvas so the 3D object keeps the viewport.",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "standard",
+      "adaptive": false,
+      "bytes": 511753,
+      "pngWidth": 1024,
+      "pngHeight": 768,
+      "pngSha256": "a55446c58b8da9b798a695fa0932b1dc2835deefcd51cf2e3ccc9e7fa58d3cc1",
+      "analysis": {
+        "width": 1024,
+        "height": 768,
+        "pngBytes": 1010177,
+        "meanLuminance": 8.53,
+        "stdLuminance": 21.52,
+        "centerMeanLuminance": 26.3,
+        "centerStdLuminance": 32.82,
+        "nonDarkRatio": 0.1555,
+        "populatedLumaBuckets": 8
+      },
+      "capturedAt": "2026-11-09T11:45:48.895Z"
+    }
+  ],
+  "knownLimitations": [
+    {
+      "title": "Non-functional display model",
+      "detail": "PL-01 Meridian is a non-functional display object. The UI and dossier copy state this explicitly; QA verifies presentation, geometry, interaction and telemetry only. No firing mechanism, dimensional specification or assembly procedure exists to test."
+    },
+    {
+      "title": "Headless Chrome context restoration",
+      "detail": "In headless Chrome, WEBGL_lose_context.loseContext() produces the explicit lost overlay, but restoreContext() does not dispatch a real webglcontextrestored event (observed here and in a minimal probe). The in-app RELOAD SCENE recovery path was verified to recover a fully working app; the synthetic webglcontextrestored probe is labelled synthetic and produced 1 browser error(s) (Three.js internal restore handler), so it is not used as recovery evidence."
+    },
+    {
+      "title": "High profile on integrated graphics",
+      "detail": "Measured HIGH: mean 35.2 fps / GPU frame 31.7 ms at 1008×630 (renderScale 0.7). STANDARD measured 59.99 fps under the same conditions. The HIGH profile (MSAA 4, GTAO, DOF) therefore does not hold 60 fps on this integrated adapter."
+    },
+    {
+      "title": "GPU timer precision",
+      "detail": "GPU frame time comes from EXT_disjoint_timer_query_webgl2 and is subject to driver query granularity; it is reported as measured, not as a synthetic benchmark."
+    },
+    {
+      "title": "Adaptive resolution",
+      "detail": "The app adapts render scale under load by design, including after boot-time shader compilation spikes. Performance tables include the render resolution, renderScale and DPR observed during each measurement window so FPS is interpreted with its actual internal resolution."
+    },
+    {
+      "title": "Evidence capture resolution",
+      "detail": "Evidence screenshots were captured with adaptive resolution disabled so the live WebGL framebuffer matches the CSS viewport exactly (1440×900, 1024×768, 390×844). This is stated in docs/QA.json for every screenshot; the in-page HUD in those captures shows the corresponding full render resolution."
+    },
+    {
+      "title": "Headless compositor",
+      "detail": "Evidence screenshots are captured in headless Chrome with hardware acceleration enabled (ANGLE/D3D11). Each screenshot is a single composited frame with CSS animations disabled; no motion blur is applied."
+    }
+  ],
+  "defects": [],
+  "minorObservations": [],
+  "cleanedArtifacts": [
+    "capture-test.png",
+    "portfolio-check.png",
+    "portfolio-project.png",
+    "software-guard.png",
+    "v10-settings.png",
+    "v10-spread.png",
+    "v11-mobile-assembly.png",
+    "v11-mobile-inspector-selected.png",
+    "v11-mobile-inspector.png",
+    "v12-settings-modes.png",
+    "v7-dock-slide.png",
+    "v7-focus-slide.png",
+    "v8-cinema.png",
+    "v8-dock-bay.png",
+    "v9-hero-high.png",
+    "v9-hero-standard.png"
+  ],
+  "notes": []
+}

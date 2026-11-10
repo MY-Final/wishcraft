@@ -5,7 +5,7 @@
 
 **在线作品集：** https://120403.xyz/wishcraft/ （GitHub Pages；`my-final.github.io/wishcraft` 会跳转到同一站点）
 
-当前收录 **04 个作品**：
+当前收录 **05 个作品**：
 
 ![WISHCRAFT · 许愿池](docs/portfolio.png)
 
@@ -38,6 +38,22 @@
 
 ![THE INFERENCE](site/assets/covers/inference.jpg)
 
+## PISTOL LAB / 手枪实验室
+
+> 十九个零件，一次真正的空间拆解。
+
+一款非功能性高精度仿真手枪展示模型的交互式三维拆解实验。PL-01 Meridian 由 19 个程序化零件组成，可一键拆解 / 组装、分级展开、拖动零件到独立检查台、隔离 / 透明 / 剖面 / X 光检查；摄影棚级 PBR、ACES、GTAO、景深与电影运镜全部在 WebGL2 GPU 上实时完成。没有真实枪械机构、规格或拆装步骤。
+
+- **模型**：19 个独立组件 / 3 个装配组 / 真实 pivot 变换；全部为程序化几何，无图片、视频、贴图或外部模型
+- **交互**：拆解进度轴、播放 / 暂停 / 倒放 / 循环 / 倍速、零件拖动与磁吸、独立检查台、局部旋转 / 缩放 / 隐藏 / 透明化 / 复位、分级展开距离
+- **检查**：悬停轮廓、点击聚焦、零件档案、X 光、剖面切割、线框、法线、组件 ID、空间引导线与编号标注
+- **镜头**：六组平滑预设、自动对焦景深、电影级 40 秒循环运镜
+- **渲染**：WebGL2 + 硬件 GPU 门禁、程序化 HDR 环境、PBR、GTAO、Bloom、ACES、MSAA、自适应分辨率；显式拒绝软件光栅器
+- **技术**：原生 HTML / CSS / ES Modules + 本地 Three.js r187；无构建步骤；URL 参数、设置持久化、GPU 遥测、上下文丢失处理、移动端触控
+- **验收**：浏览器 QA **68 PASS / 0 FAIL / 2 WARN**（均为 headless 上下文恢复限制）；Intel UHD 770 实测 Standard **59.99 FPS**、High **35.2 FPS**（如实记录，不宣称所有设备 60）
+- **入口**：`projects/pistol-lab/`；运行 `node serve.mjs 5185`；文档见项目内 `README.md` 与 `docs/QA_REPORT.md`
+
+![PISTOL LAB](site/assets/covers/pistol-lab.jpg)
 ## GARGANTUA / 卡冈图雅
 
 > 每一个像素，都是一条弯折的零测地线。
@@ -89,7 +105,8 @@ wishcraft/
 │  ├─ intelligence-archive/ THE INTELLIGENCE ARCHIVE / 智能编年史
 │  ├─ inference/            THE INFERENCE / 推理现场
 │  ├─ gargantua/            GARGANTUA / 卡冈图雅
-│  └─ aqua-pure/            AQUA PURE / 满瓶之水
+│  ├─ aqua-pure/            AQUA PURE / 满瓶之水
+│  └─ pistol-lab/           PISTOL LAB / 手枪实验室
 └─ .github/workflows/pages.yml
 ```
 
@@ -116,6 +133,9 @@ pnpm install
 pnpm dev          # http://127.0.0.1:5181
 pnpm build        # tsc --noEmit + vite build
 pnpm qa           # 浏览器验收（需先启动 5190 端口的 preview）
+
+cd projects/pistol-lab
+node serve.mjs 5185  # http://127.0.0.1:5185/
 
 # GARGANTUA 无需构建：任意静态服务器即可（不能直接 file:// 打开，ES Modules 需要 HTTP）
 cd projects/gargantua
@@ -210,3 +230,5 @@ node tools/qa.mjs                              # Playwright 验收（自带临�
 ## 来源与授权
 
 智能编年史的数据来源、核实等级与无法核实项见项目内 `docs/DATA_REPORT.md`、`docs/VERIFICATION.md`、`docs/SOURCES.md`。推理现场的 tokenizer 数据来自 `Qwen/Qwen2.5-0.5B-Instruct`（revision `7ae557604adf67be50417f59c2c2f167def9a775`），来源与校验记录见项目内 `research/TOKENIZER_NOTES.md`；其余运行时数值与三维结构为模拟/概念可视化。卡冈图雅的星场、银河、吸积盘纹理与全部画面均由 GLSL 程序化实时生成，没有任何贴图、视频或截图素材；本地 Three.js 为 MIT 许可（`projects/gargantua/vendor/three/LICENSE`），环境音乐为程序化合成、以 CC0 1.0 释出（`projects/gargantua/assets/audio/README.md`）。所有第三方模型与机构名称归其各自所有者。
+
+
